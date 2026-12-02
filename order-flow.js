@@ -11,6 +11,8 @@
   const plurals = new Intl.PluralRules('ru-RU');
   const quantityLabel = value => value + ' ' + (rent ? ({one:'смена',few:'смены',many:'смен',other:'смены'}[plurals.select(value)]) : 'шт.');
   const quantityInputs = [...document.querySelectorAll('[data-order-quantity]')];
+  const checkoutLink = document.querySelector('[data-start-request]');
+  const checkoutURL = rent ? new URL(checkoutLink.href) : null;
   let count = 1;
   const requestForm = document.querySelector('.review-request');
   const requestSuccess = document.querySelector('[data-request-success]');
@@ -33,6 +35,10 @@
       stepper.querySelector('[data-count-step="1"]').disabled = count >= maximum;
     }
     for (const total of document.querySelectorAll('[data-order-total]')) total.textContent = money(rate * count);
+    if (checkoutURL) {
+      checkoutURL.searchParams.set('shifts', String(count));
+      checkoutLink.href = checkoutURL.href;
+    }
     if (customer && !invoiceDialog.querySelector('.invoice-result').hidden) renderInvoice();
   }
   function commitQuantity(input) {
@@ -57,7 +63,7 @@
   }
   update();
 
-  document.querySelector('[data-start-request]').addEventListener('click', event => {
+  checkoutLink.addEventListener('click', event => {
     const input = quantityInputs[0];
     if (!commitQuantity(input)) {
       event.preventDefault();
@@ -65,6 +71,7 @@
       input.reportValidity();
       return;
     }
+    if (checkoutURL) return;
     requestForm.hidden = false;
     requestSuccess.hidden = true;
     quantityInputs[1].value = count;

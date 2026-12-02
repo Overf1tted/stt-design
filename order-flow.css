@@ -11,6 +11,12 @@
 .order-review .feature-grid{grid-template-columns:minmax(0,38fr) minmax(0,62fr);gap:clamp(22px,2.2vw,40px)}
 .order-review .offer{container-type:inline-size}
 .order-review .section-nav{position:sticky;top:0;z-index:8}
+.order-review .section-nav nav{display:flex;flex-wrap:nowrap;gap:8px}
+.order-review .section-nav [data-card-tabs]{display:flex;gap:8px;min-width:0}
+.order-review .section-nav a{white-space:nowrap}
+.order-review #description{padding-block-end:clamp(28px,4vw,56px)}
+.order-review #request{border-top:1px solid var(--edge);scroll-margin-block-start:80px}
+.order-review #request>.detail-panel{padding-block:clamp(32px,4vw,64px)}
 .order-review :is(.dismiss,.slide-step){padding:0;line-height:1}
 .order-review :is(.dismiss,.slide-step)>.icon{display:block;margin:0}
 .order-review :is(.call-action,.rental-links .call-action){background:var(--call);color:white;border-color:var(--call)}
@@ -46,7 +52,7 @@
 .callback-form,.review-request,.invoice-customer-form{display:grid;gap:18px}
 .callback-inputs{display:flex;align-items:end;gap:12px}.callback-inputs>label{flex:1;min-width:0}
 .order-review :is(.callback-form,.review-request,.invoice-customer-form) label{min-width:0}
-.order-review :is(.callback-form,.review-request,.invoice-customer-form) :is(input:not([type=checkbox]):not([type=radio]),textarea){box-sizing:border-box;width:100%;min-width:0;border:1px solid var(--form-edge);border-radius:9px;background:var(--field);font:inherit;font-size:16px;padding:13px 15px;color:var(--ink)}
+.order-review :is(.callback-form,.review-request,.invoice-customer-form) :is(input:not([type=checkbox]):not([type=radio]):not([data-order-quantity]),textarea){box-sizing:border-box;width:100%;min-width:0;border:1px solid var(--form-edge);border-radius:9px;background:var(--field);font:inherit;font-size:16px;padding:13px 15px;color:var(--ink)}
 .order-review :is(.callback-form,.review-request,.invoice-customer-form) .field-label{display:flex;align-items:center;gap:7px;font-size:14px;font-weight:650;margin-bottom:8px}
 .order-review :is(.callback-form,.review-request) .field-label .icon{width:18px;height:18px}
 .order-review :is(input,textarea)::placeholder{color:#746957;opacity:1}
@@ -92,6 +98,8 @@
 @container(min-width:650px){.flow-price-row{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:20px}.flow-selection{padding:18px}.flow-selection-row{gap:8px}.flow-total output{font-size:22px}.flow-panel .rates .amount{font-size:38px}.flow-panel .rates dt{font-size:13px}.flow-panel .rates>div+div{margin-inline-start:18px;padding-inline-start:18px}}
 @media(min-width:1900px){.flow-panel .rates .amount{font-size:48px}.flow-selection{padding:24px}.flow-selection h2{font-size:22px}.flow-total output{font-size:28px}}
 @media(max-width:700px){
+ .order-review .section-nav nav{display:grid;grid-template-columns:minmax(0,1fr) 21%;gap:3px}
+ .order-review .section-nav [data-card-tabs]{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.8fr) minmax(0,1fr);gap:3px}
  .order-review .feature-grid{grid-template-columns:minmax(0,1fr)}
  .review-bar{padding:12px 18px;gap:8px 16px}.review-bar>div{width:100%}.review-bar>label{font-size:12px;gap:4px}.review-bar select{font-size:12px;padding:7px;max-width:190px}.review-bar nav a{padding:8px 13px}
  .flow-panel .rates .amount{font-size:clamp(26px,7.8vw,42px)}.flow-panel .rates dt{font-size:clamp(11px,3vw,15px)}.flow-panel .rates .icon{width:16px;height:16px}

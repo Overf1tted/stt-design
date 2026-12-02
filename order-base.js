@@ -102,10 +102,10 @@ const gallery = document.querySelector('.gallery');
 if (gallery) setupGallery(gallery);
 
 function setupTabs(nav) {
-  const tabs = [...nav.querySelectorAll('a')];
+  const tabs = [...nav.querySelectorAll('[data-card-tabs] a')];
   const description = document.querySelector('#description');
   const descriptionLinks = [...description.querySelectorAll('a[href^="#"]')];
-  nav.setAttribute('role','tablist');
+  nav.querySelector('[data-card-tabs]').setAttribute('role','tablist');
   for (const tab of tabs) {
     const panel = document.querySelector(tab.hash);
     tab.setAttribute('role','tab');
@@ -116,7 +116,7 @@ function setupTabs(nav) {
     panel.tabIndex=0;
   }
   function activate(hash) {
-    const selected=tabs.find(tab=>tab.hash===hash) || tabs[0];
+    const selected=tabs.find(tab=>tab.hash===hash) || (hash==='#request' && tabs.find(tab=>tab.getAttribute('aria-selected')==='true')) || tabs[0];
     const origin = descriptionLinks[history.state?.descriptionReturn?.index];
     for (const tab of tabs) {
       const on=tab===selected;
