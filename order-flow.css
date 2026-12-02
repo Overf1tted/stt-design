@@ -68,9 +68,10 @@
 .flow-consent input{width:17px;height:17px;min-height:17px;margin:1px 0 0;flex:none;accent-color:var(--call)}
 .flow-status{font-size:14px;color:var(--call);display:block;overflow-wrap:anywhere}.flow-status:empty{display:none}
 .flow-form-surface{padding:clamp(20px,2.6vw,36px);background:var(--light);border-radius:16px;box-shadow:0 10px 35px #5f42120c;min-width:0}
-.flow-summary{padding:0 0 20px;margin-bottom:4px;border-bottom:1px solid var(--edge)}
+.flow-summary{container-type:inline-size;padding:0 0 20px;margin-bottom:4px;border-bottom:1px solid var(--edge)}
 .flow-summary>p{font-size:17px;font-weight:700;line-height:1.4;margin-bottom:14px}
-.flow-summary>div{display:flex;gap:12px;align-items:center;flex-wrap:wrap;justify-content:space-between}
+.flow-summary-row,.flow-summary-quantity{display:flex;align-items:center;gap:12px}
+.flow-summary-row{justify-content:space-between;flex-wrap:wrap}
 .flow-summary label{font-size:13px}.flow-summary strong{font-size:23px;white-space:nowrap;font-variant-numeric:tabular-nums}
 .flow-summary small{display:block;margin-top:10px;color:var(--muted);font-size:12px}
 .order-review .review-request .flow-stepper input{border:0;border-radius:0;background:transparent;padding:0}
@@ -98,6 +99,11 @@
 .invoice-tools{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}.invoice-tools .action{font-size:14px;gap:8px;min-height:46px}.invoice-result>.flow-status{margin-top:12px}
 @container(min-width:650px){.flow-price-row{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:20px}.flow-selection-row{gap:8px}.flow-total output{font-size:22px}.flow-panel .rates .amount{font-size:38px}.flow-panel .rates dt{font-size:13px}.flow-panel .rates>div+div{margin-inline-start:18px;padding-inline-start:18px}}
 @media(min-width:1900px){.flow-panel .rates .amount{font-size:48px}.flow-selection{padding:18px}.flow-selection h2{font-size:22px}.flow-total output{font-size:28px}}
+@container(max-width:375px){
+ .flow-summary-row{align-items:end}
+ .flow-summary-quantity{flex-direction:column;align-items:start;gap:6px}
+ .flow-summary strong{margin-inline-start:auto;font-size:22px}
+}
 @media(max-width:700px){
  .order-review .section-nav nav{display:grid;grid-template-columns:minmax(0,1fr) 21%;gap:3px}
  .order-review .section-nav [data-card-tabs]{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.8fr) minmax(0,1fr);gap:3px}
@@ -110,7 +116,6 @@
  .callback-inputs{align-items:stretch;flex-direction:column}.callback-inputs .action{width:100%;font-size:16px!important}
  .contact-channels>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.contact-channels span{font-size:13px;padding-inline:7px}
  .order-review .review-request .form-pair{grid-template-columns:minmax(0,1fr);gap:18px}
- .flow-summary>div{justify-content:start}.flow-summary>div>label{width:100%}.flow-summary strong{margin-left:auto;font-size:22px}
  .invoice-dialog-head{padding:18px}.invoice-dialog h2{font-size:24px}.invoice-editor,.invoice-result{padding:18px}.invoice-lookup{flex-direction:column;align-items:stretch}.invoice-lookup .action{width:100%}
  .invoice-paper{padding:14px}.invoice-paper table{font-size:11px}.invoice-paper :is(th,td){padding:6px 4px}.invoice-paper dl>div{grid-template-columns:minmax(0,1fr);gap:3px}
  .invoice-tools .action{flex:1;min-width:110px}.invoice-tools .text-button{width:100%;text-align:start}
