@@ -103,8 +103,11 @@ if (gallery) setupGallery(gallery);
 
 function setupTabs(nav) {
   const tabs = [...nav.querySelectorAll('[data-card-tabs] a')];
+  const tabBar = nav.closest('.section-nav');
   const description = document.querySelector('#description');
-  const descriptionLinks = [...description.querySelectorAll('a[href^="#"]')];
+  const descriptionLinks = tabs.some(tab => document.querySelector(tab.hash + ' [data-description-return]'))
+    ? [...description.querySelectorAll('a[href^="#"]')]
+    : [];
   nav.querySelector('[data-card-tabs]').setAttribute('role','tablist');
   for (const tab of tabs) {
     const panel = document.querySelector(tab.hash);
@@ -128,6 +131,15 @@ function setupTabs(nav) {
       if (back) back.hidden = !on || origin?.hash !== tab.hash;
     }
   }
+  function scrollToPanel(panel, fromTab = false) {
+    if (getComputedStyle(tabBar).position === 'sticky') {
+      panel.style.scrollMarginBlockStart = tabBar.offsetHeight + 'px';
+    } else if (fromTab) {
+      tabBar.scrollIntoView({block:'start'});
+      return;
+    }
+    panel.scrollIntoView({block:'start'});
+  }
   document.addEventListener('click',event=>{
     const link=event.target.closest('a[href^="#"]');
     if (!link || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
@@ -146,13 +158,11 @@ function setupTabs(nav) {
     if (origin) {
       origin.focus({preventScroll:true});
       window.scrollBy(0, origin.getBoundingClientRect().top - previousOrigin.top);
-    } else if (fromTab || returning) {
-      tab.focus({preventScroll:true});
-      if (returning) nav.scrollIntoView({block:'start'});
     } else {
       const panel = document.querySelector(link.hash);
-      panel.focus({preventScroll:true});
-      panel.scrollIntoView({block:'start'});
+      if (fromTab || returning) tab.focus({preventScroll:true});
+      else panel.focus({preventScroll:true});
+      scrollToPanel(panel, fromTab || returning);
     }
   });
   nav.addEventListener('keydown',event=>{
@@ -167,7 +177,7 @@ function setupTabs(nav) {
   window.addEventListener('hashchange',()=>activate(location.hash));
   activate(location.hash);
   const initialTab = tabs.find(tab => tab.hash === location.hash);
-  if (initialTab) document.querySelector(initialTab.hash).scrollIntoView({block:'start'});
+  if (initialTab) scrollToPanel(document.querySelector(initialTab.hash));
 }
 const tabs = document.querySelector('.section-nav nav');
 if (tabs) setupTabs(tabs);
