@@ -53,7 +53,8 @@
 .callback-intro{
  display:grid;
  grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);
- min-height:172px;
+ align-self:center;
+ min-height:clamp(172px,22vw,232px);
  border-radius:14px;
  overflow:hidden;
  background:#fff2ca;
