@@ -91,7 +91,13 @@
 .order-review :is(.callback-form,.review-request,.invoice-customer-form) .field-label{display:flex;align-items:center;gap:7px;font-size:14px;font-weight:650;margin-bottom:8px}
 .order-review :is(.callback-form,.review-request) .field-label .icon{width:18px;height:18px}
 .order-review :is(input,textarea)::placeholder{color:#746957;opacity:1}
-.callback-form .action{min-height:48px;font-size:15px;gap:8px}
+.callback-actions{
+ display:grid;
+ grid-template-columns:minmax(0,1fr) max-content;
+ align-items:center;
+ gap:12px 16px;
+}
+.callback-actions .action{min-height:48px;font-size:15px;gap:8px}
 .contact-channels{margin:0;padding:0;border:0;min-width:0}.contact-channels legend{font-size:13px;font-weight:650;margin-bottom:8px}
 .contact-channels>div{display:flex;gap:7px;flex-wrap:wrap}.contact-channels label{display:block;position:relative}
 .contact-channels input{appearance:none;position:absolute;inset:0;width:100%;height:100%;margin:0;cursor:pointer;z-index:1;border:0!important;background:transparent!important}
@@ -141,9 +147,12 @@
 @container(max-width:26rem){
  :is(.request-contact-actions,.callback-form) .contact-channels>div{grid-template-columns:repeat(2,minmax(0,1fr))}
  .request-contact-actions .order-actions .action{font-size:14px}
+ .callback-actions .action{padding-inline:12px;font-size:14px}
+ .callback-actions .action .icon{width:18px;height:18px}
 }
 @container(max-width:21rem){
- .request-contact-actions .order-actions{grid-template-columns:minmax(0,1fr)}
+ .request-contact-actions .order-actions,.callback-actions{grid-template-columns:minmax(0,1fr)}
+ .callback-actions .action{width:100%}
 }
 .flow-summary{container-type:inline-size;isolation:isolate;position:relative;overflow:hidden;padding:16px 20px;border-radius:10px;background:#fff3d2}
 .flow-summary::before{content:"";position:absolute;z-index:-1;pointer-events:none;inset:-22px -28px -38px auto;width:46%;background:url("specs-backdrop.webp") center/100% 100% no-repeat}
@@ -213,7 +222,6 @@
  .flow-panel .rates>div+div{padding-inline-start:clamp(10px,4vw,22px);margin-inline-start:clamp(10px,4vw,22px)}
  .flow-selection{padding:14px}.flow-total output{font-size:24px}
  .flow-actions .action{font-size:clamp(12px,3.4vw,16px);min-height:52px;gap:7px;padding-inline:6px}.flow-actions .rental-links .action:first-child .icon{display:none}
- .callback-form .action{width:100%}
  .contact-channels>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.contact-channels span{font-size:13px;padding-inline:7px}
  .order-review .review-request .form-pair{grid-template-columns:minmax(0,1fr);gap:18px}
  .invoice-dialog-head{padding:18px}.invoice-dialog h2{font-size:24px}.invoice-editor,.invoice-result{padding:18px}.invoice-lookup{flex-direction:column;align-items:stretch}.invoice-lookup .action{width:100%}
