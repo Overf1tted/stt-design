@@ -287,7 +287,7 @@ h1 em{position:relative}
 .rail .dots button{width:22px}
 .rail .dots button:before{width:9px}
 .solar .rail .dots{display:none}
-.solar .rail:before,.contact:before,.park .rail:before,.panorama #faq:after{content:'';position:absolute;pointer-events:none;z-index:-1;transform:skew(-42deg);border-radius:60px;background:linear-gradient(140deg,#ff800031,transparent)}
+.solar .rail:before,.contact:before,.park .rail:before{content:'';position:absolute;pointer-events:none;z-index:-1;transform:skew(-42deg);border-radius:60px;background:linear-gradient(140deg,#ff800031,transparent)}
 .solar .rail:before{right:-3%;width:11%;height:90%;top:10%}
 .solar #transport:before{left:-7%;top:4%}
 .service{padding:clamp(38px,3.6vw,70px) 0}
@@ -319,14 +319,21 @@ h1 em{position:relative}
 .panorama .rail{padding-block:clamp(28px,2.6vw,54px)}
 .panorama .rail-top p{display:block;color:inherit;opacity:.82;max-width:25em;border-left:1px solid var(--line);padding-left:2em;font-size:clamp(12px,.88vw,17px)}
 .panorama .rail h2 em,.panorama #faq h2 em{color:inherit}
-.panorama #equipment{background:linear-gradient(90deg,#13161bde,#10141ef2 42%,#211c1c44 83%),linear-gradient(transparent 15%,#120d08e6),url(bucket.webp) right 54%/48% auto no-repeat,url(sunset.webp) left center/70% auto no-repeat}
-.panorama #transport{color:#17181a;background:linear-gradient(95deg,#fffcfb 24%,#fafaffef 50%,#fffbfa45 95%),linear-gradient(transparent,#fffbfb 72%),url(banner1.webp) right 40%/70% auto no-repeat,#fafafa;border-radius:3vw 0 0}
-.panorama #transport .rail-top p{border-color:#0002}
+.panorama #equipment{
+ background:linear-gradient(transparent 72%,var(--surface)),linear-gradient(90deg,#16191eda,#10141efa 44%,#131722 52%,#20171226 82%),
+   linear-gradient(transparent 8%,#100d0ae8 94%),url(bucket.webp) right 54%/48% auto no-repeat,url(sunset.webp) left center/70% auto no-repeat,var(--surface)
+}
+.panorama #transport{background:var(--surface)}
+.panorama #transport:before{
+ content:'';position:absolute;inset:0 0 0 30%;pointer-events:none;z-index:-1;
+ background:linear-gradient(var(--surface),transparent 19%,transparent 65%,var(--surface)),
+   linear-gradient(90deg,var(--surface),#10131cee 33%,#10131cab 95%),url(banner1.webp) 78% 40%/cover no-repeat
+}
 .panorama .rail .unit>a{border-color:#ffffff2b}
 .panorama .unit-action{background:linear-gradient(170deg,#ffffff15,#ff7b0008);border:1px solid #ffbd7359;box-shadow:inset 0 1px 9px #ffa85223;color:#ffac43;border-radius:.85em;font-size:.9em}
 .panorama #prices .unit-action{background:var(--orange);color:#fff}
-.panorama #prices .ctrl button{background:#ffffff08;border:1px solid #fff3;color:white}
-.panorama #prices .ctrl button:last-child{border-color:var(--accent);color:var(--accent)}
+.panorama :is(#prices,#transport) .ctrl button{background:#ffffff08;border:1px solid #fff3;color:white}
+.panorama :is(#prices,#transport) .ctrl button:last-child{border-color:var(--accent);color:var(--accent)}
 .panorama .service{padding-top:1vw}
 /* Frequently asked questions */
 #faq{padding:clamp(38px,3.1vw,70px) 0 clamp(52px,4.2vw,88px);background:linear-gradient(120deg,#fffafa 0%,#faf7f8 53%,#ffeee4);overflow:hidden}
@@ -355,7 +362,6 @@ h1 em{position:relative}
 .question button[aria-expanded=true] span{background:#ffb117bb;color:#fff}
 .panorama #faq{background:radial-gradient(ellipse at 21% 30%,#25273280,transparent 62%),#10131c}
 .panorama #faq:before,.panorama .digging,.panorama .question:before,.panorama .questions:before{display:none}
-.panorama #faq:after{width:22%;height:50%;right:-13%;bottom:-12%;border:1px solid #ff81004b}
 .panorama #faq h2{text-transform:none;margin-bottom:.76em;font-size:clamp(26px,2.3vw,44px)}
 .panorama .questions{width:100%;gap:.72vw}
 .panorama .question{background:linear-gradient(160deg,#fff1,#ffffff05);border-color:#ffffff29;border-radius:.9em}
@@ -389,8 +395,12 @@ h1 em{position:relative}
 .consult .btn{margin-left:auto;font-size:.82em;min-height:2.9em;font-weight:760;color:#161523;background:linear-gradient(white,#fff2e5);flex:none}
 .consult .btn svg{color:var(--accent)}
 .consult:before{content:'';pointer-events:none;position:absolute;inset:-200% 12% 15% 19%;transform:rotate(-9deg);border-radius:50%;background:linear-gradient(30deg,#fff1,#fff4);z-index:-1}
-.panorama .contact{background:radial-gradient(ellipse at right bottom,#6435133d,transparent 70%)}
-.panorama .contact:before{border:1px solid #ed730051;border-top:none;top:-40%;right:-11%;height:58%;background:linear-gradient(transparent 65%,#ff730024)}
+.panorama .contact{overflow:visible;background:radial-gradient(ellipse at right bottom,#6435133d,transparent 70%)}
+/* One continuous accent in the whitespace between the last answer and the map. */
+.panorama .contact:before{
+ right:0;top:clamp(-88px,-4.2vw,-52px);width:min(51vw,1100px);height:clamp(134px,13vw,270px);
+ border:0;border-radius:0;transform:none;background:url(panorama-ribbon.svg) right center/100% 100% no-repeat
+}
 .panorama .map-panel{background:#141925;border:1px solid #ffbd735c;box-shadow:-8px 7px 18px -12px #fc7100}
 .panorama .address{background:linear-gradient(100deg,#10131c,#141823da);box-shadow:0 0 28px #090c15;color:white}
 .panorama .address span{color:#ff9100;background:#ff900019;box-shadow:inset 0 0 0 1px #ff790031}
@@ -658,8 +668,8 @@ dialog[open],.popover{animation:open .23s var(--ease)}
  [data-zoom]{width:34px;height:34px;font-size:16px}
  .panorama .rail{padding:28px 0 18px}
  .panorama .rail-top{margin-bottom:16px}
- .panorama #equipment{background-size:auto,auto,70% auto,80% auto}
- .panorama #transport{padding-bottom:22px;border-radius:22px 0 0}
+ .panorama #equipment{background-size:auto,auto,auto,65% auto,80% auto}
+ .panorama #transport{padding-bottom:22px}
  .park .rail:after{display:none}
  .service,.panorama .service{padding:30px 0}
  .triplet{margin-top:18px;grid-template-columns:1fr}
@@ -667,6 +677,7 @@ dialog[open],.popover{animation:open .23s var(--ease)}
  .triplet h3{max-width:12em;font-size:18px}
  .triplet a:before{background:linear-gradient(15deg,#0e0c0bcd,transparent)}
  #faq{padding:30px 0}
+ .panorama .contact:before{top:-30px;width:43vw;height:clamp(70px,16vw,96px)}
  .questions,.panorama .questions{margin:0;width:100%;gap:10px}
  .questions:before,.question:before{display:none}
  #faq h2,.park #faq h2{max-width:75%;margin:8px 0 26px}
@@ -770,6 +781,7 @@ dialog[open],.popover{animation:open .23s var(--ease)}
  }
 }
 @media(hover:hover) and (pointer:fine){
+ .panorama :is(#prices,#transport) .ctrl button:hover{color:var(--surface);background:var(--accent);border-color:var(--accent)}
  .socials a:hover,.btn:hover{transform:translateY(-2px)}
  .btn:hover svg,.unit>a:hover .unit-action svg,.triplet a:hover svg,.benefit-row button:hover span:last-child svg{transform:translateX(3px)}
  .benefit-row button:hover span:first-child svg{transform:translateY(-3px) rotate(-6deg)}
@@ -790,10 +802,7 @@ dialog[open],.popover{animation:open .23s var(--ease)}
 .solar .pager{position:absolute;inset:0;pointer-events:none;animation-name:fade}
 .solar .pager>*{pointer-events:auto}
 @keyframes fade{from{opacity:0}}
-.panorama #equipment{background:linear-gradient(90deg,#16191eda,#10141efa 44%,#131722 52%,#20171226 82%),linear-gradient(transparent 8%,#100d0ae8 94%),url(bucket.webp) right 54%/48% auto no-repeat,url(sunset.webp) left center/70% auto no-repeat,#10131c}
-.panorama #transport{background:linear-gradient(95deg,#fffdfc 32%,#fafaffef 53%,#fffbfa45 95%),linear-gradient(transparent,#fffbfb 72%),url(banner1.webp) right 40%/70% auto no-repeat,#fafafa}
 @media(max-width:740px){
- .panorama #equipment{background-size:auto,auto,65% auto,80% auto}
  .panorama .hero .scene:first-child img{object-position:78% 50%}
  .consult .btn{width:100%}
 }
