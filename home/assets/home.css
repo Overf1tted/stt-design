@@ -109,12 +109,27 @@ h1 span,h1 em{display:block;width:max-content}
 h1 em{position:relative}
 .ink,.hero h1>span:last-child{display:none}
 .lead p{font-size:clamp(14px,1.17vw,22px);max-width:24em;line-height:1.43;font-weight:480}
+/* Reserve space for the tallest caption so the following sections stay put. */
+.copy p{display:grid}
+.copy p span{grid-area:1/1}
+.copy p [aria-hidden="true"]{visibility:hidden}
 .lead .btn{font-size:clamp(14px,1.08vw,20px)}
 .pager,.dots,.ctrl{display:flex;align-items:center;justify-content:center}
 .dots button{width:17px;height:32px;display:grid;place-items:center}
 .dots button:before{content:'';height:7px;width:7px;background:currentColor;opacity:.32;border-radius:6px;transition:transform .25s,background-color .2s,opacity .2s}
 .dots button[aria-pressed=true]:before{transform:scaleX(1.95);opacity:1;background:var(--accent)}
 .pager{color:white;gap:10px}
+.pager [data-autoplay]{width:30px;margin-left:4px;position:relative}
+.pager [data-autoplay]:before{display:none}
+.pager [data-autoplay]:after{content:'';position:absolute;left:0;width:1px;height:13px;background:#fff5}
+.pager [data-autoplay] svg{width:14px;height:14px;fill:currentColor;stroke-width:1.4;opacity:.9;margin-left:3px}
+.pager [data-autoplay]:not(.paused) svg:last-child,.pager [data-autoplay].paused svg:first-child{display:none}
+.pager [data-autoplay]:hover svg{color:var(--accent);opacity:1}
+.solar .pager .dots{padding-right:6px}
+@media(max-width:740px){
+ .pager .dots [data-autoplay]{width:34px;margin-right:-4px}
+ .pager [data-autoplay] svg{width:16px;height:16px}
+}
 .pager>button{border-radius:50%;width:clamp(36px,2.92vw,54px);aspect-ratio:1;background:#fff1;backdrop-filter:blur(10px);box-shadow:inset 0 0 0 1px #fff2,inset 0 1px 7px #fff1}
 .pager>button .ico{width:50%;height:50%}
 .benefits{position:relative;width:var(--wide);margin:auto}
@@ -154,9 +169,47 @@ h1 em{position:relative}
 .panorama .shade{background:linear-gradient(90deg,#0b0c0ff5,#0b0c0ee0 13%,#0e10114d 32%,transparent 50%),radial-gradient(ellipse 38% 65% at 100% 0%,#07090efa 0%,#0c0e14a6 42%,transparent 81%),linear-gradient(#0c0e135c,transparent 32%,transparent 66%,#090d182f)}
 .panorama .lead{position:absolute;left:var(--side);top:24.7%}
 .panorama h1{font-size:clamp(34px,3.38vw,73px);font-weight:850;line-height:1.14;text-transform:uppercase;letter-spacing:-.019em;transform:skewX(-11deg);transform-origin:left 50%}
-.panorama h1 em{margin-left:.18em}
-.panorama .ink{display:block;position:absolute;bottom:-.34em;width:72%;right:-1%;height:.38em;overflow:visible}
-.ink path{stroke-dasharray:1;stroke-dashoffset:0;animation:draw .7s .58s var(--ease) both}
+.panorama h1 em{margin-left:.18em;isolation:isolate;white-space:nowrap}
+.panorama .ink {
+  position: absolute;
+  z-index: -1;
+  display: block;
+  left: -2.5%;
+  bottom: -0.16em;
+  width: 105%;
+  height: 0.24em;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.panorama .ink path {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 10;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  opacity: 0;
+  filter: drop-shadow(0 5px 10px rgba(255, 128, 0, 0.2));
+  animation: result-underline-draw 3.2s 0.08s cubic-bezier(0.45, 0, 0.2, 1) both;
+}
+
+@keyframes result-underline-draw {
+  0% {
+    opacity: 0;
+    stroke-dashoffset: 1;
+  }
+  12% { opacity: 1; }
+  100% {
+    opacity: 1;
+    stroke-dashoffset: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .panorama .ink path { opacity: 1; stroke-dashoffset: 0; }
+}
 .panorama .lead p{font-size:clamp(14px,1.26vw,26px);margin:1.35em 0 1.6em;max-width:23em}
 .panorama .lead .btn{font-size:clamp(12px,1vw,20px);padding-inline:2.75em;min-height:3.8em;border-radius:3em;text-transform:uppercase;box-shadow:0 4px 17px #ff7100a6,0 2px 2px #ff7400,inset 0 1px 3px #fffd}
 .panorama .pager{position:absolute;left:var(--side);bottom:28.15%;gap:1vw}
@@ -684,7 +737,6 @@ dialog[open],.popover{animation:open .23s var(--ease)}
  .btn{padding-inline:1.2em}
 }
 /* Motion: composited entrances and scroll-linked artwork */
-@keyframes draw{from{stroke-dashoffset:1}}
 @keyframes glow{from{transform:translateX(-75%);opacity:.4}to{transform:translateX(9%);opacity:1}}
 @keyframes breeze{0%{transform:translate3d(-3%,4%,0) rotate(-3deg)}46%{transform:translate3d(2%,1%,0) rotate(3deg)}85%{transform:translate3d(-1%,1%,0) rotate(-1.8deg)}100%{transform:translate3d(0,0,0) rotate(.8deg)}}
 @keyframes slash{from{translate:7vw -12vw;opacity:0}}

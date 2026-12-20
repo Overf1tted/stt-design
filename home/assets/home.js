@@ -81,21 +81,67 @@ function drag(el,change,ongoing=()=>{}){
 }
 // Use the same three photos for the pager, arrows, keyboard and touch.
 const slides=JSON.parse($('#banners').textContent);
-let current=0;
-function slide(index){
+const hero=$('.hero');
+const autoplay=$('[data-autoplay]',hero);
+const copy=$('.copy',hero);
+const intervalMs=6000;
+let current=0, timer, inView=false, holding=false, paused=reduce.matches;
+
+// One timeout per visible banner. A manual change always starts a full interval.
+function schedule(){
+ clearTimeout(timer);
+ if(paused || !inView || holding || document.hidden || $('dialog[open]'))return;
+ timer=setTimeout(()=>slide(current+1,true),intervalMs);
+}
+function togglePlayback(stop){
+ paused=stop;
+ autoplay.classList.toggle('paused',paused);
+ autoplay.setAttribute('aria-label',paused?'Включить смену слайдов':'Приостановить смену слайдов');
+ schedule();
+}
+function slide(index,automatic=false){
  const n=(index+slides.length)%slides.length;
+ schedule();
  if(n===current)return;
  current=n;
- const [,first,accent,last,info]=slides[n];
- $$('h1 span').forEach((s,k)=>s.textContent=[first,accent,last][k]);
- $('.lead p').textContent=info;
- $$('.scene').forEach((s,k)=>s.classList.toggle('active',k===n));
- $$('[data-slide]').forEach((b,k)=>b.setAttribute('aria-pressed',String(k===n)));
+ const [,first,accent,last]=slides[n];
+ copy.setAttribute('aria-live',automatic?'off':'polite');
+ $$('h1 span',copy).forEach((s,k)=>s.textContent=[first,accent,last][k]);
+ $$('p span',copy).forEach((s,k)=>s.setAttribute('aria-hidden',String(k!==n)));
+ $$('.scene',hero).forEach((s,k)=>s.classList.toggle('active',k===n));
+ $$('[data-slide]',hero).forEach((b,k)=>b.setAttribute('aria-pressed',String(k===n)));
  if(!reduce.matches){
-  $('.copy').animate([{opacity:0,transform:'translateY(9px)'},{opacity:1,transform:'none'}],{duration:345,easing:'ease-out'});
-  $$('.ink path').forEach(p=>p.getAnimations().forEach(a=>{a.currentTime=380;a.play()}));
+  copy.animate([{opacity:0,transform:'translateY(9px)'},{opacity:1,transform:'none'}],{duration:345,easing:'ease-out'});
+  const path=$('.ink path',copy);
+  if(path)for(const animation of path.getAnimations()){animation.currentTime=0;animation.play()}
  }
 }
+togglePlayback(paused);
+autoplay.onclick=()=>togglePlayback(!paused);
+reduce.addEventListener('change',()=>togglePlayback(reduce.matches));
+document.addEventListener('visibilitychange',schedule);
+const dialogs=new MutationObserver(schedule);
+for(const dialog of $$('dialog'))dialogs.observe(dialog,{attributes:true,attributeFilter:['open']});
+const observeCover=new IntersectionObserver(([entry])=>{
+ inView=entry.intersectionRatio>=.3;
+ $('.intro').classList.toggle('away',!entry.isIntersecting);
+ schedule();
+},{threshold:[0,.3]});
+observeCover.observe(hero);
+hero.addEventListener('pointerdown',e=>{
+ if(e.isPrimary){holding=true;clearTimeout(timer)}
+});
+function releaseBanner(e){
+ if(holding && e.isPrimary){holding=false;schedule()}
+}
+window.addEventListener('pointerup',releaseBanner);
+window.addEventListener('pointercancel',releaseBanner);
+window.addEventListener('blur',()=>{holding=false;schedule()});
+hero.addEventListener('focusin',e=>{
+ // Escape restores focus to the opener, which is not a new keyboard interaction.
+ if(e.relatedTarget?.closest('dialog'))return;
+ if(e.target!==autoplay && e.target.matches(':focus-visible'))togglePlayback(true);
+});
 $$('[data-slide]').forEach((b,j)=>b.onclick=()=>slide(j));
 $$('[data-pan]').forEach(b=>b.onclick=()=>slide(current+Number(b.dataset.pan)));
 drag($('.hero'),d=>slide(current+d));
@@ -271,12 +317,6 @@ document.addEventListener('click',e=>{
  $('[data-channel="mail"]').href='mailto:7416877@mail.ru?subject='+encodeURIComponent(help?'Вопрос по услугам':'Заявка с сайта')+'&body='+msg;
  request.showModal();
 });
-// Offscreen background motion is suspended. Composited CSS scroll effects
-// only run in browsers supporting the view timeline.
-const observeCover=new IntersectionObserver(([entry])=>{
- $('.intro').classList.toggle('away',!entry.isIntersecting);
-});
-observeCover.observe($('.intro'));
 const narrow=matchMedia('(max-width:740px)');
 function hint(){input.placeholder=narrow.matches?'Поиск':'Поиск техники, услуг и запчастей'}
 hint();narrow.addEventListener('change',hint);
