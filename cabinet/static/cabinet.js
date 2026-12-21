@@ -46,17 +46,6 @@ function catalogFilters(form) {
     }
   });
   for (const input of [quantity, form.elements.machines, unit]) input.addEventListener("input",resetLink);
-  // Keep long Russian service names readable while retaining native select pickers.
-  const selectedNames = [direction, category, subcategory, offer].map(select => {
-    const field = document.createElement("span");
-    const title = document.createElement("span");
-    field.className = "selection";
-    title.className = "chosen";
-    title.setAttribute("aria-hidden", "true");
-    select.before(field);
-    field.append(select, title);
-    return () => { title.textContent = select.selectedOptions[0]?.textContent || ""; };
-  });
   const initial = offer.selectedOptions[0]?.dataset;
   if (initial?.direction) {
     direction.value = initial.direction;
@@ -84,7 +73,6 @@ function catalogFilters(form) {
     update();
   }
   function update() {
-    selectedNames.forEach(render => render());
     const selected = offer.selectedOptions[0]?.dataset;
     const type = selected?.direction || "";
     const choices = type === "rent" ? ["смена", "час"] : [selected?.unit || "услуга"];
@@ -307,3 +295,214 @@ document.addEventListener("keydown", event => {
   if (event.key === "Escape") closeMenus(null, true);
 });
 for (const name of ["click","focusin"]) document.addEventListener(name, e => closeMenus(e.target, false));
+
+// Keep the original fields for validation, form submission and dependent choices.
+function setupSelects() {
+  const icons = { "": "layers", rent: "digger", transport: "truck", repair: "wrench",
+    work: "shovel", landscape: "trees", goods: "package" };
+  const sprite = new URL("icons.svg", document.currentScript.src).href;
+  let active;
+  // Browser validation would otherwise scroll on to the next empty text field.
+  let invalidForm;
+  document.addEventListener("invalid", event => {
+    if (invalidForm && invalidForm === event.target.form) event.preventDefault();
+  }, true);
+
+  function enhance(select, index) {
+    const label = select.closest("label");
+    const title = [...label.childNodes].filter(n => n !== select).map(n => n.textContent).join("").trim();
+    const field = document.createElement("span");
+    const trigger = document.createElement("span");
+    const error = document.createElement("span");
+    const menu = document.createElement("div");
+    field.className = "selection";
+    trigger.className = "chosen";
+    trigger.setAttribute("role", "combobox");
+    trigger.setAttribute("aria-label", title);
+    trigger.setAttribute("aria-expanded", "false");
+    menu.className = "choice-list";
+    menu.id = "choices-" + index;
+    menu.setAttribute("role", "listbox");
+    menu.setAttribute("aria-label", title);
+    menu.hidden = true;
+    trigger.setAttribute("aria-controls", menu.id);
+    error.className = "choice-error";
+    error.id = menu.id + "-error";
+    error.hidden = true;
+    error.setAttribute("role", "alert");
+    select.before(field);
+    field.append(select, trigger, error);
+    document.body.append(menu);
+
+    let options = [];
+    let cursor = -1;
+    let prefix = "";
+    let typedAt = 0;
+    function sync() {
+      trigger.textContent = select.selectedOptions[0]?.label || "Нет вариантов";
+      const disabled = select.matches(":disabled") || !select.options.length;
+      trigger.tabIndex = disabled ? -1 : 0;
+      trigger.setAttribute("aria-disabled", String(disabled));
+      trigger.setAttribute("aria-required", String(select.required));
+      if (select.validity.valid || disabled) {
+        error.hidden = true;
+        trigger.removeAttribute("aria-invalid");
+        trigger.removeAttribute("aria-describedby");
+      }
+      if (!menu.hidden) close();
+    }
+
+    function close() {
+      menu.hidden = true;
+      trigger.setAttribute("aria-expanded", "false");
+      trigger.removeAttribute("aria-activedescendant");
+      prefix = "";
+      if (active?.trigger === trigger) active = null;
+    }
+
+    function position() {
+      const rect = trigger.getBoundingClientRect();
+      const header = document.querySelector(".masthead").getBoundingClientRect();
+      const gap = 7;
+      const below = document.documentElement.clientHeight - rect.bottom - 16;
+      const above = rect.top - header.bottom - 16;
+      if (rect.bottom <= header.bottom || rect.top >= document.documentElement.clientHeight) return close();
+      const width = Math.min(Math.max(rect.width, select.hasAttribute("data-direction") ? 274 : 228), document.documentElement.clientWidth - 24);
+      menu.style.width = width + "px";
+      menu.style.left = Math.max(12, Math.min(rect.left, document.documentElement.clientWidth - width - 12)) + "px";
+      const limit = select.name === "status" ? 420 : 352;
+      const flip = below < Math.min(limit, menu.scrollHeight + 2) && above > below;
+      menu.classList.toggle("above", flip);
+      menu.style.maxHeight = Math.max(64, Math.min(limit, flip ? above : below)) + "px";
+      menu.style.top = (flip ? rect.top - gap - menu.offsetHeight : rect.bottom + gap) + "px";
+    }
+
+    function highlight(i) {
+      if (i < 0 || i >= options.length) return;
+      menu.children[cursor]?.classList.remove("current");
+      cursor = i;
+      const row = menu.children[i];
+      row.classList.add("current");
+      trigger.setAttribute("aria-activedescendant", row.id);
+      const top = row.offsetTop - 6;
+      const bottom = row.offsetTop + row.offsetHeight + 6;
+      if (top < menu.scrollTop) menu.scrollTop = top;
+      else if (bottom > menu.scrollTop + menu.clientHeight) menu.scrollTop = bottom - menu.clientHeight;
+    }
+
+    function open() {
+      if (trigger.tabIndex < 0) return;
+      active?.close();
+      options = [...select.options].filter(o => !o.hidden && !o.disabled);
+      if (!options.length) return;
+      const rows = options.map((option, i) => {
+        const row = document.createElement("div");
+        row.id = menu.id + "-" + i;
+        row.setAttribute("role", "option");
+        row.setAttribute("aria-selected", String(option.selected));
+        if (select.hasAttribute("data-direction")) {
+          const icon = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+          const use = document.createElementNS(icon.namespaceURI, "use");
+          use.setAttribute("href", sprite + "#" + (icons[option.value] || "layers"));
+          icon.setAttribute("aria-hidden", "true");
+          icon.classList.add("icon");
+          icon.append(use);
+          row.append(icon);
+        }
+        if (select.name === "status" && option.value) {
+          const dot = document.createElement("span");
+          dot.className = "state " + option.value;
+          dot.setAttribute("aria-hidden", "true");
+          row.append(dot);
+        }
+        row.append(option.label);
+        row.addEventListener("click", () => choose(i));
+        return row;
+      });
+      menu.replaceChildren(...rows);
+      menu.hidden = false;
+      active = {trigger, menu, label, close, position};
+      trigger.setAttribute("aria-expanded", "true");
+      position();
+      if (!menu.hidden) highlight(Math.max(0, options.findIndex(o => o.selected)));
+    }
+
+    function choose(i) {
+      const option = options[i];
+      close();
+      trigger.focus({preventScroll:true});
+      if (!option || option.selected) return;
+      select.selectedIndex = option.index;
+      select.dispatchEvent(new Event("input", {bubbles:true}));
+      select.dispatchEvent(new Event("change", {bubbles:true}));
+    }
+
+    label.addEventListener("click", event => {
+      event.preventDefault();
+      if (trigger.tabIndex < 0) return;
+      trigger.focus({preventScroll:true});
+      if (menu.hidden) open();
+      else close();
+    });
+    menu.addEventListener("mousedown", event => event.preventDefault());
+    trigger.addEventListener("keydown", event => {
+      const key = event.key;
+      if (key === "Tab") { close(); return; }
+      if (key === "Escape" && !menu.hidden) {
+        event.preventDefault();
+        event.stopPropagation();
+        close();
+        return;
+      }
+      if (event.ctrlKey || event.metaKey || event.isComposing) return;
+      const toggle = key === "Enter" || key === " ";
+      const typing = key.length === 1 && !event.altKey && !toggle;
+      if (!toggle && !typing && !["ArrowDown","ArrowUp","Home","End"].includes(key)) return;
+      event.preventDefault();
+      const wasOpen = !menu.hidden;
+      if (!wasOpen) open();
+      if (menu.hidden) return;
+      if (toggle) { if (wasOpen) choose(cursor); return; }
+      if (typing) {
+        const now = performance.now();
+        prefix = (now - typedAt < 850 ? prefix : "") + key.toLocaleLowerCase("ru");
+        typedAt = now;
+        highlight(options.findIndex(o => o.label.toLocaleLowerCase("ru").startsWith(prefix)));
+      } else if (key === "Home") highlight(0);
+      else if (key === "End") highlight(options.length - 1);
+      else if (wasOpen) highlight(cursor + (key === "ArrowDown" ? 1 : -1));
+    });
+
+    select.addEventListener("invalid", event => {
+      event.preventDefault();
+      error.textContent = "Выберите вариант из списка";
+      error.hidden = false;
+      trigger.setAttribute("aria-invalid", "true");
+      trigger.setAttribute("aria-describedby", error.id);
+      if (select === select.form.querySelector("input:invalid, select:invalid, textarea:invalid")) {
+        invalidForm = select.form;
+        setTimeout(() => { invalidForm = null; }, 0);
+        trigger.focus();
+      }
+    });
+    select.addEventListener("change", sync);
+    // A parent choice can replace all options, or hide a subset, without a change event.
+    new MutationObserver(sync).observe(select, {
+      childList:true, subtree:true, attributes:true, attributeFilter:["hidden","disabled","required","selected"]
+    });
+    select.form?.addEventListener("reset", () => requestAnimationFrame(sync));
+    window.addEventListener("pageshow", sync);
+    sync();
+  }
+
+  document.querySelectorAll("label select:not([multiple])").forEach(enhance);
+  for (const event of ["pointerdown", "focusin"]) {
+    document.addEventListener(event, e => {
+      if (active && !active.label.contains(e.target) && !active.menu.contains(e.target)) active.close();
+    });
+  }
+  window.addEventListener("resize", () => active?.position());
+  window.addEventListener("scroll", () => active?.position(), {passive:true});
+  window.addEventListener("blur", () => active?.close());
+}
+setupSelects();
