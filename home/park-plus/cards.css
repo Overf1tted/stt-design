@@ -1,0 +1,58 @@
+/* Only the fourth version uses the expanded catalog. */
+.park .unit .unit-text {
+  padding: 1.1em;
+  gap: .74em;
+  grid-template-columns: minmax(0,1fr);
+  container-type: inline-size;
+}
+.park .unit h3 {
+  text-wrap: balance;
+  max-width: 14em;
+}
+.park .unit-action {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  width: 100%;
+  padding: 3px 3px 3px .85em;
+  gap: .55em;
+  min-height: 2.95em;
+  white-space: nowrap;
+  font-size: max(12px,.89em);
+  border-radius: .84em;
+  text-align: center;
+}
+.park .unit .vehicle-icon {
+  align-self: stretch;
+  background: linear-gradient(160deg,#424349,#24262b);
+  box-shadow: inset 0 1px 0 #fff2;
+  width: 2.65em;
+  height: auto;
+  border-radius: .62em;
+  backdrop-filter: none;
+}
+.park .unit .vehicle-icon .ico {
+  width: 1.58em;
+  height: 1.58em;
+  stroke-width: 1.85;
+  transform: none;
+}
+.park #landscaping:after {
+  background-image: url(mowing.webp);
+  mask: radial-gradient(ellipse,black,transparent 70%);
+  top: -3%;
+}
+@container (max-width: 182px) {
+  .park .unit-action { padding-left: .5em; gap: .35em; }
+  .park .unit .vehicle-icon { width: 2.45em; }
+}
+@container (max-width: 161px) {
+  .park .unit-action { grid-template-columns: 1fr auto; }
+  .park .unit-action > .ico { display: none; }
+}
+@media (max-width: 740px) {
+  .park .unit-action { min-height: 42px; font-size: .93em; }
+  .park .rail .ctrl { flex: none; }
+}
+@media (max-width: 374px) {
+  .park #landscaping h2 { font-size: clamp(18px,5.7vw,21px); }
+}
