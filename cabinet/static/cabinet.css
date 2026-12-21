@@ -537,3 +537,55 @@ dialog iframe {width:100%; height:430px; border:0}
   dialog[open] {display:block; position:static; width:100%; max-height:none; overflow:visible; border:none}
   dialog::backdrop {background:white}
 }
+
+/* GitHub Pages demo role navigation */
+[data-role] .demo {display:flex; align-items:center; gap:14px; justify-content:space-between; padding:4px 12px 4px 18px; min-height:46px; background:#fff1e2; color:#67402b; font-size:14px}
+[data-role] .demo strong {font-weight:660; color:#943b04}
+[data-role] .role-exit {display:inline-flex; align-items:center; justify-content:center; gap:7px; min-height:38px; padding:4px 14px; font-weight:640; border-radius:10px; color:#8e3804; background:white; border:1px solid #f2c7ab; text-decoration:none}
+[data-role] .role-exit:hover {color:#6c2b00; border-color:var(--orange)}
+[data-role=guest] .demo {justify-content:center}
+.role-view .intro {padding-top:clamp(42px,7vw,110px)}
+.role-view .intro,.role-cards {max-width:900px; margin:auto}
+.role-view .intro p {max-width:52ch}
+.role-cards {display:grid; grid-template-columns:1fr 1fr; gap:20px}
+.role-cards a {display:grid; gap:12px; grid-template-rows:auto auto 1fr auto; text-decoration:none; transition:transform .2s,border-color .2s}
+.role-cards a:hover {transform:translateY(-3px); border-color:var(--orange)}
+.role-cards .tile {width:52px; height:52px}
+.role-cards strong {font:800 clamp(22px,2vw,29px)/1.15 var(--heading); letter-spacing:-.04em}
+.role-cards strong+span {color:var(--muted); font-size:17px}
+.role-cards b {display:flex; gap:10px; align-items:center; justify-content:center; background:var(--action); color:white; padding:14px; border-radius:12px; margin-top:10px}
+.role-cards a:last-child b {background:var(--ink)}
+[data-role=dispatcher] .resource h2,[data-role=dispatcher] .resource p {overflow-wrap:anywhere}
+[data-role=dispatcher] .orders-head h1 {font-size:clamp(36px,3.65vw,57px)}
+[data-role=dispatcher] .orders-head .loader {width:34%; left:44%}
+[data-role=dispatcher] .intro.orders-head > div:first-child {max-width:50%}
+[data-role=dispatcher] .orders-head .actions {min-width:0}
+@media(min-width:961px) and (max-width:1480px) {
+  [data-role=dispatcher] .bar .email {display:none}
+}
+@media(max-width:960px) {
+  [data-role] .demo span {font-size:12px; flex:1}
+  [data-role=dispatcher] .orders-head .loader {left:41%; width:30%}
+}
+@media(max-width:760px) {
+  [data-role] .demo {padding-left:12px; padding-right:6px; font-size:14px; min-height:48px}
+  [data-role] .demo span {display:none}
+  [data-role] .role-exit {min-height:40px}
+  [data-role=dispatcher] .intro.orders-head > div:first-child {max-width:none}
+  [data-role=dispatcher] .orders-head .actions {width:100%}
+  .role-cards {grid-template-columns:minmax(0,1fr); gap:14px}
+  .role-cards a {grid-template-columns:42px 1fr; align-items:center; grid-template-rows:auto;gap:11px; padding:18px}
+  .role-cards .tile {width:42px; height:42px}
+  .role-cards strong+span,.role-cards b {grid-column:1/-1; font-size:16px}
+  .role-cards b {margin-top:0; padding:12px}
+  .role-view .intro {padding-top:26px}
+  [data-role=dispatcher] .resource .inline {align-items:stretch; flex-direction:column}
+}
+@media(max-width:610px) {
+  [data-role=dispatcher] .orders-head h1 {font-size:clamp(28px,8vw,40px)}
+  [data-role=dispatcher] .orders-head .loader {display:none}
+  [data-role=dispatcher] .orders-head {padding-bottom:0}
+  [data-role=dispatcher] .orders-head .actions {margin:16px 0 10px}
+  [data-role=dispatcher] .orders-view .ribbons i {top:20px; opacity:.5}
+}
+@media print {[data-role] .demo {display:none}}

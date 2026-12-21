@@ -1,5 +1,3 @@
-
-
 <!doctype html>
 <html lang="ru">
 <head>
@@ -13,11 +11,11 @@
 <title>Профиль · СТТ-Сервис</title>
 <link rel="stylesheet" href="static/fonts/fonts.css">
 
-<link rel="stylesheet" href="static/cabinet.css?v=2">
-<script defer src="static/pages.js"></script>
+<link rel="stylesheet" href="static/cabinet.css?v=3">
+<script defer src="static/pages.js?v=3"></script>
 <script defer src="static/cabinet.js?v=2"></script>
 </head>
-<body class="cabinet" data-demo="objects">
+<body class="cabinet" data-demo="objects" data-role="client">
 <a class="skip" href="#main">К содержанию</a>
 <header class="masthead">
  <div class="wrap bar">
@@ -28,36 +26,36 @@
   </a>
   <a class="hotline" href="tel:+79637508470"><svg class="icon" width="22" height="22" aria-hidden="true" focusable="false"><use href="static/icons.svg#phone"/></svg>+7 (963) 750-84-70</a>
   <div class="socials">
-   
+
     <a href="https://t.me/STT_SERVIS" aria-label="Telegram" target="_blank" rel="noopener noreferrer"><img width="28" height="28" src="static/brand/s0.svg" alt=""></a>
-   
+
     <a href="https://wa.me/79637508470" aria-label="WhatsApp" target="_blank" rel="noopener noreferrer"><img width="28" height="28" src="static/brand/s1.svg" alt=""></a>
-   
+
     <a href="https://vk.com/stt_service79637508470" aria-label="ВКонтакте" target="_blank" rel="noopener noreferrer"><img width="28" height="28" src="static/brand/s2.svg" alt=""></a>
-   
+
     <a href="https://ok.ru/agroservis" aria-label="Одноклассники" target="_blank" rel="noopener noreferrer"><img width="28" height="28" src="static/brand/s3.svg" alt=""></a>
-   
+
   </div>
   <button class="menu bare" type="button" aria-label="Меню кабинета" aria-controls="cabinet-menu" aria-expanded="false"><svg class="icon" width="22" height="22" aria-hidden="true" focusable="false"><use href="static/icons.svg#menu"/></svg><svg class="icon" width="22" height="22" aria-hidden="true" focusable="false"><use href="static/icons.svg#x"/></svg></button>
   <nav id="cabinet-menu" aria-label="Основная навигация">
-    
+
      <a href="orders.html">Мои заявки</a>
      <a href="request.html">Новая заявка</a>
-     
+
      <a href="index.html" aria-current="page">Профиль</a>
-    
+
     <a href="mailto:7416877@mail.ru" class="email"><svg class="icon" width="22" height="22" aria-hidden="true" focusable="false"><use href="static/icons.svg#mail"/></svg>7416877@mail.ru</a>
-    
-    
-    
+
+
+
   </nav>
  </div>
 </header>
-<div class="wrap demo">Демо · Данные остаются в этой вкладке. Используйте вымышленные контакты.</div>
+<div class="wrap demo"><strong>Демо · Заказчик</strong><span>Используйте вымышленные данные. Изменения видны только в этой вкладке.</span><a href="roles.html" class="role-exit"><svg class="icon" width="18" height="18" aria-hidden="true"><use href="static/icons.svg#log-out"/></svg>Выйти</a></div>
 <main id="main" class="wrap profile-view">
   <div class="ribbons" aria-hidden="true"><i></i><i></i><i></i></div>
-  
-  
+
+
 
 <section class="intro">
  <h1 class="striped">Профиль</h1>
@@ -72,25 +70,25 @@
   </div>
   <nav aria-label="Разделы профиля">
    <a href="index.html"><svg class="icon" width="22" height="22" aria-hidden="true" focusable="false"><use href="static/icons.svg#user-round"/></svg>Профиль</a>
-   <a href="orders.html"><svg class="icon" width="22" height="22" aria-hidden="true" focusable="false"><use href="static/icons.svg#clipboard-list"/></svg>Мои заявки</a>
-   
+
    <a href="objects.html" aria-current="page"><svg class="icon" width="22" height="22" aria-hidden="true" focusable="false"><use href="static/icons.svg#map-pin"/></svg>Объекты</a>
-   
+
+   <a href="orders.html"><svg class="icon" width="22" height="22" aria-hidden="true" focusable="false"><use href="static/icons.svg#clipboard-list"/></svg>Мои заявки</a>
   </nav>
  </aside>
- 
+
  <section class="profile-content stack">
   <h2>Объекты</h2>
-  
+
   <form autocomplete="off" method="post" class="stack">
-   
+
    <label>Название объекта<input name="name" required maxlength="120"></label>
    <div class="fields"><label>Адрес<input name="address" required maxlength="350"></label>
    <label>Координаты<input name="coordinates" maxlength="45"></label></div>
    <button>Сохранить объект</button>
   </form>
  </section>
- 
+
 </div>
 
 </main>

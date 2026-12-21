@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<link rel="icon" type="image/webp" href="static/brand/brand.webp">
+<title>Кабинет СТТ-Сервис</title>
+<link rel="stylesheet" href="static/fonts/fonts.css">
+
+<link rel="stylesheet" href="static/cabinet.css?v=3">
+<script defer src="static/pages.js?v=3"></script>
+<script defer src="static/cabinet.js?v=2"></script>
+</head>
+<body class="cabinet" data-demo="example" data-role="dispatcher" data-resources="[{&quot;id&quot;: 1, &quot;kind&quot;: &quot;vehicle&quot;, &quot;name&quot;: &quot;Мини-экскаватор Hitachi 5 т&quot;, &quot;reference&quot;: &quot;Тестовая 01&quot;}, {&quot;id&quot;: 2, &quot;kind&quot;: &quot;vehicle&quot;, &quot;name&quot;: &quot;Гусеничный погрузчик Yanmar&quot;, &quot;reference&quot;: &quot;Тестовая 02&quot;}, {&quot;id&quot;: 3, &quot;kind&quot;: &quot;operator&quot;, &quot;name&quot;: &quot;Алексей, оператор&quot;, &quot;reference&quot;: &quot;&quot;}, {&quot;id&quot;: 4, &quot;kind&quot;: &quot;operator&quot;, &quot;name&quot;: &quot;Илья, оператор&quot;, &quot;reference&quot;: &quot;&quot;}]" data-statuses="{&quot;new&quot;: &quot;Новая&quot;, &quot;review&quot;: &quot;Уточнение&quot;, &quot;agreed&quot;: &quot;Согласовано&quot;, &quot;assigned&quot;: &quot;Назначена&quot;, &quot;departed&quot;: &quot;Выехала&quot;, &quot;arrived&quot;: &quot;Прибыла&quot;, &quot;done&quot;: &quot;Завершена&quot;, &quot;cancelled&quot;: &quot;Отменена&quot;}" data-transitions="{&quot;new&quot;: [&quot;review&quot;, &quot;cancelled&quot;], &quot;review&quot;: [&quot;agreed&quot;, &quot;cancelled&quot;], &quot;agreed&quot;: [&quot;review&quot;, &quot;assigned&quot;, &quot;cancelled&quot;], &quot;assigned&quot;: [&quot;review&quot;, &quot;departed&quot;, &quot;cancelled&quot;], &quot;departed&quot;: [&quot;arrived&quot;, &quot;cancelled&quot;], &quot;arrived&quot;: [&quot;done&quot;, &quot;cancelled&quot;], &quot;done&quot;: [], &quot;cancelled&quot;: []}">
+<a class="skip" href="#main">К содержанию</a>
+<header class="masthead">
+ <div class="wrap bar">
+  <a class="brand" href="dispatcher.html" aria-label="СТТ-Сервис, главная кабинета">
+    <span class="mark"><img width="60" height="60" src="static/brand/brand.webp" alt="">
+    <video muted playsinline preload="none" width="60" height="60" aria-hidden="true" data-src="static/brand/tractor.mp4"></video></span>
+    <span class="word">СТТ-Сервис<small>Аренда спецтехники</small></span>
+  </a>
+  <a class="hotline" href="tel:+79637508470"><svg class="icon" width="22" height="22" aria-hidden="true" focusable="false"><use href="static/icons.svg#phone"/></svg>+7 (963) 750-84-70</a>
+  <div class="socials">
+
+    <a href="https://t.me/STT_SERVIS" aria-label="Telegram" target="_blank" rel="noopener noreferrer"><img width="28" height="28" src="static/brand/s0.svg" alt=""></a>
+
+    <a href="https://wa.me/79637508470" aria-label="WhatsApp" target="_blank" rel="noopener noreferrer"><img width="28" height="28" src="static/brand/s1.svg" alt=""></a>
+
+    <a href="https://vk.com/stt_service79637508470" aria-label="ВКонтакте" target="_blank" rel="noopener noreferrer"><img width="28" height="28" src="static/brand/s2.svg" alt=""></a>
+
+    <a href="https://ok.ru/agroservis" aria-label="Одноклассники" target="_blank" rel="noopener noreferrer"><img width="28" height="28" src="static/brand/s3.svg" alt=""></a>
+
+  </div>
+  <button class="menu bare" type="button" aria-label="Меню кабинета" aria-controls="cabinet-menu" aria-expanded="false"><svg class="icon" width="22" height="22" aria-hidden="true" focusable="false"><use href="static/icons.svg#menu"/></svg><svg class="icon" width="22" height="22" aria-hidden="true" focusable="false"><use href="static/icons.svg#x"/></svg></button>
+  <nav id="cabinet-menu" aria-label="Основная навигация">
+
+     <a href="dispatcher.html" aria-current="page">Очередь заявок</a>
+     <a href="dispatcher-request.html">Новая заявка</a>
+     <a href="resources.html">Техника и операторы</a>
+     <a href="dispatcher-profile.html">Профиль</a>
+
+    <a href="mailto:7416877@mail.ru" class="email"><svg class="icon" width="22" height="22" aria-hidden="true" focusable="false"><use href="static/icons.svg#mail"/></svg>7416877@mail.ru</a>
+
+
+
+  </nav>
+ </div>
+</header>
+<div class="wrap demo"><strong>Демо · Диспетчер</strong><span>Используйте вымышленные данные. Изменения видны только в этой вкладке.</span><a href="roles.html" class="role-exit"><svg class="icon" width="18" height="18" aria-hidden="true"><use href="static/icons.svg#log-out"/></svg>Выйти</a></div>
+<main id="main" class="wrap ">
+  <div class="ribbons" aria-hidden="true"><i></i><i></i><i></i></div>
+
+
+<section class="intro page-heading">
+ <div><a href="dispatcher.html">← К заявкам</a><h1>Аренда гусеничного мини-погрузчика</h1><p>СТТ-ADB305A20AB3 · 21.12.2026 · 2 маш. × 2 смены</p></div>
+ <span class="state new">Новая</span>
+</section>
+<div class="work-layout">
+ <div class="stack">
+  <section class="panel">
+   <h2>Условия заказа</h2>
+   <dl class="facts">
+    <div><dt>Требуемая техника</dt><dd>Аренда гусеничного мини-погрузчика</dd></div><div><dt>Количество машин</dt><dd>2</dd></div><div><dt>На одну машину</dt><dd>2 смены</dd></div><div><dt>Начало (МСК)</dt><dd>15.02.2027 09:00</dd></div><div><dt>Окончание (МСК)</dt><dd>16.02.2027 17:00</dd></div><div><dt>Адрес</dt><dd>Мытищи, тестовая площадка</dd></div><div><dt>Навеска и опции</dt><dd>Вилы, Щётка</dd></div><div><dt>Задача</dt><dd>Разгрузить паллеты и убрать площадку</dd></div><div><dt>Заказчик</dt><dd>Организация · Тестовая организация</dd></div><div><dt>ИНН</dt><dd>7707083893</dd></div><div><dt>Контакт по заявке</dt><dd>Иван Примеров · Менеджер</dd></div><div><dt>Телефон</dt><dd>+79000000000</dd></div><div><dt>Email</dt><dd>client@example.test</dd></div><div><dt>Способы ответа</dt><dd>Telegram, Email</dd></div>
+
+
+   </dl>
+
+  </section>
+
+  <section class="panel">
+   <h2 id="documents">Документы</h2>
+
+
+   <ul class="document-list">
+    <li><a href="example.pdf">Предварительная заявка · версия 1</a><a href="example.pdf" download>Скачать PDF</a></li>
+   </ul>
+
+  </section>
+  <section class="panel">
+   <h2>История</h2>
+   <ol class="timeline"><li><time>21.12.2026 19:04 МСК</time><span>Заявка принята</span></li></ol>
+  </section>
+ </div>
+ <div class="stack">
+  <section class="panel total-panel">
+   <h2>Итог заказа</h2>
+   <strong class="total">Уточняется</strong>
+
+  </section>
+
+
+   <form autocomplete="off" method="post" class="panel stack">
+
+
+
+<input type="hidden" name="action" value="terms">
+<h2>Уточнить условия</h2>
+    <label>Стоимость, ₽ <input name="amount" required inputmode="decimal" value=""></label>
+    <label>Доставка, ₽ <input name="delivery" inputmode="decimal" value="0.0"></label>
+    <label>Условия <textarea name="terms" rows="3" required maxlength="2800"></textarea></label>
+    <label class="check"><input name="confirmation" type="checkbox" value="yes"><span>Заказчик уже подтвердил условия</span></label>
+    <button>Сохранить условия</button>
+   </form>
+
+
+
+   <form autocomplete="off" method="post" class="panel stack">
+
+
+
+<input type="hidden" name="action" value="status">
+<h2>Статус</h2>
+    <label>Новое состояние <select name="target" required>
+    <option value="review">Уточнение</option><option value="cancelled">Отменена</option></select></label>
+    <button class="secondary">Изменить статус</button>
+   </form>
+
+
+
+
+ </div>
+</div>
+
+</main>
+<footer class="site-footer"><div class="wrap"><a href="https://stt-servis.ru/" target="_blank" rel="noopener">Сайт СТТ-Сервис <svg class="icon" width="22" height="22" aria-hidden="true" focusable="false"><use href="static/icons.svg#arrow-up-right"/></svg></a><a href="dispatcher-privacy.html"><svg class="icon" width="22" height="22" aria-hidden="true" focusable="false"><use href="static/icons.svg#database"/></svg> Обработка данных</a></div></footer>
+</body>
+</html>

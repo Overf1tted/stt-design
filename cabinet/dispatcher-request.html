@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<link rel="icon" type="image/webp" href="static/brand/brand.webp">
+<title>Заявка · СТТ-Сервис</title>
+<link rel="stylesheet" href="static/fonts/fonts.css">
+
+<link rel="stylesheet" href="static/request-preview.css">
+
+<script defer src="static/attachments.js"></script>
+
+<link rel="stylesheet" href="static/cabinet.css?v=3">
+<script defer src="static/pages.js?v=3"></script>
+<script defer src="static/cabinet.js?v=2"></script>
+</head>
+<body class="cabinet" data-demo="request" data-role="dispatcher">
+<a class="skip" href="#main">К содержанию</a>
+<header class="masthead">
+ <div class="wrap bar">
+  <a class="brand" href="dispatcher.html" aria-label="СТТ-Сервис, главная кабинета">
+    <span class="mark"><img width="60" height="60" src="static/brand/brand.webp" alt="">
+    <video muted playsinline preload="none" width="60" height="60" aria-hidden="true" data-src="static/brand/tractor.mp4"></video></span>
+    <span class="word">СТТ-Сервис<small>Аренда спецтехники</small></span>
+  </a>
+  <a class="hotline" href="tel:+79637508470"><svg class="icon" width="22" height="22" aria-hidden="true" focusable="false"><use href="static/icons.svg#phone"/></svg>+7 (963) 750-84-70</a>
+  <div class="socials">
+
+    <a href="https://t.me/STT_SERVIS" aria-label="Telegram" target="_blank" rel="noopener noreferrer"><img width="28" height="28" src="static/brand/s0.svg" alt=""></a>
+
+    <a href="https://wa.me/79637508470" aria-label="WhatsApp" target="_blank" rel="noopener noreferrer"><img width="28" height="28" src="static/brand/s1.svg" alt=""></a>
+
+    <a href="https://vk.com/stt_service79637508470" aria-label="ВКонтакте" target="_blank" rel="noopener noreferrer"><img width="28" height="28" src="static/brand/s2.svg" alt=""></a>
+
+    <a href="https://ok.ru/agroservis" aria-label="Одноклассники" target="_blank" rel="noopener noreferrer"><img width="28" height="28" src="static/brand/s3.svg" alt=""></a>
+
+  </div>
+  <button class="menu bare" type="button" aria-label="Меню кабинета" aria-controls="cabinet-menu" aria-expanded="false"><svg class="icon" width="22" height="22" aria-hidden="true" focusable="false"><use href="static/icons.svg#menu"/></svg><svg class="icon" width="22" height="22" aria-hidden="true" focusable="false"><use href="static/icons.svg#x"/></svg></button>
+  <nav id="cabinet-menu" aria-label="Основная навигация">
+
+     <a href="dispatcher.html">Очередь заявок</a>
+     <a href="dispatcher-request.html" aria-current="page">Новая заявка</a>
+     <a href="resources.html">Техника и операторы</a>
+     <a href="dispatcher-profile.html">Профиль</a>
+
+    <a href="mailto:7416877@mail.ru" class="email"><svg class="icon" width="22" height="22" aria-hidden="true" focusable="false"><use href="static/icons.svg#mail"/></svg>7416877@mail.ru</a>
+
+
+
+  </nav>
+ </div>
+</header>
+<div class="wrap demo"><strong>Демо · Диспетчер</strong><span>Используйте вымышленные данные. Изменения видны только в этой вкладке.</span><a href="roles.html" class="role-exit"><svg class="icon" width="18" height="18" aria-hidden="true"><use href="static/icons.svg#log-out"/></svg>Выйти</a></div>
+<main id="main" class="wrap request-view">
+  <div class="ribbons" aria-hidden="true"><i></i><i></i><i></i></div>
+
+
+
+<div class="intro">
+  <h1 class="striped">Оформление заявки</h1>
+  <p>Проверьте данные перед отправкой. Диспетчер уточнит стоимость и сроки.</p>
+</div>
+
+<form autocomplete="off" method="post" enctype="multipart/form-data" class="form-layout" data-request data-service-url="request.html">
+
+
+
+
+ <div class="stack">
+  <fieldset class="panel">
+   <legend class="section-name"><span class="tile"><svg class="icon" width="22" height="22" aria-hidden="true" focusable="false"><use href="static/icons.svg#digger"/></svg></span>Что вам нужно</legend>
+
+   <div class="fields" data-catalog-filters hidden>
+    <label>Направление <select data-direction><option value="">Все направления</option><option value="rent">Аренда спецтехники</option><option value="transport">Перевозки</option><option value="repair">Ремонт и ТО</option><option value="work">Другие работы</option><option value="landscape">Благоустройство</option><option value="goods">Запчасти</option></select></label>
+    <label>Категория <select data-category><option value="">Все категории</option></select></label>
+    <label>Подкатегория <select data-subcategory><option value="">Все подкатегории</option></select></label>
+   </div>
+
+   <label>Предложение <select name="offer" data-offer required>
+    <option value="">Выберите из каталога</option>
+
+    <option value="ucoz-63" data-direction="goods" data-category="Запчасти к строительной технике" data-subcategory="Запчасти трансмиссии и двигателей к мини погрузчикам" data-unit="шт." >Звезда приводная SWTL4528 306060000138</option>
+
+    <option value="ucoz-67" data-direction="goods" data-category="Запчасти к строительной технике" data-subcategory="Запчасти трансмиссии и двигателей к мини погрузчикам" data-unit="шт." >Опорный Каток 87480419 для New Holland, Case</option>
+
+    <option value="ucoz-73" data-direction="goods" data-category="Запчасти к строительной технике" data-subcategory="Фильтры для грузовиков и спецтехники" data-unit="шт." >Гидравлический фильтр пилотный R1411-6493-0, CL-H28836</option>
+
+    <option value="ucoz-70" data-direction="goods" data-category="Запчасти к строительной технике" data-subcategory="Фильтры для грузовиков и спецтехники" data-unit="шт." >Топливный фильтр FF5226</option>
+
+    <option value="ucoz-66" data-direction="goods" data-category="Запчасти к строительной технике" data-subcategory="Фильтры для грузовиков и спецтехники" data-unit="шт." >Фильтр воздушный для Sunward (SWL3210/SWL3220/WS85/SWTL4528) и др.</option>
+
+    <option value="ucoz-71" data-direction="goods" data-category="Запчасти к строительной технике" data-subcategory="Фильтры для грузовиков и спецтехники" data-unit="шт." >Фильтр гидравлический V0511-65150, сливной для мини экскаваторов Kubota, и др. техники</option>
+
+    <option value="ucoz-69" data-direction="goods" data-category="Запчасти к строительной технике" data-subcategory="Фильтры для грузовиков и спецтехники" data-unit="шт." >Фильтр гидравлический пилотный RD401-6127-0 для мини экскаваторов HITACHI ZX50/55/60/65, KUBOTA KX 037.4 и др.</option>
+
+    <option value="ucoz-68" data-direction="goods" data-category="Запчасти к строительной технике" data-subcategory="Фильтры для грузовиков и спецтехники" data-unit="шт." >Фильтр гидравлический, всасывающий RD451-6221-0 Для мини экскаваторов HITACHI ZX50/55/60/65, Kubota и др..</option>
+
+    <option value="ucoz-72" data-direction="goods" data-category="Запчасти к строительной технике" data-subcategory="Фильтры для грузовиков и спецтехники" data-unit="шт." >Фильтр сапуна RD411-62150</option>
+
+    <option value="ucoz-81" data-direction="landscape" data-category="Благоустройство территорий" data-subcategory="Благоустройство территорий" data-unit="услуга" >Аренда трактора МТЗ для покоса травы, борщевика</option>
+
+    <option value="ucoz-75" data-direction="rent" data-category="Аренда спецтехники" data-subcategory="Аренда гусеничных мини-погрузчиков" data-unit="час" >Аренда гусеничного мини-погрузчика</option>
+
+    <option value="ucoz-80" data-direction="rent" data-category="Аренда спецтехники" data-subcategory="Аренда колёсных мини-погрузчиков" data-unit="час" >Аренда колёсного мини-погрузчика SUNWARD SWL4028</option>
+
+    <option value="ucoz-104" data-direction="rent" data-category="Аренда спецтехники" data-subcategory="Аренда мини-экскаваторов" data-unit="час" >Аренда мини-экскаватора 2 тонны</option>
+
+    <option value="ucoz-74" data-direction="rent" data-category="Аренда спецтехники" data-subcategory="Аренда мини-экскаваторов" data-unit="час" >Аренда мини-экскаватора 2,5 тонны</option>
+
+    <option value="ucoz-62" data-direction="rent" data-category="Аренда спецтехники" data-subcategory="Аренда мини-экскаваторов" data-unit="час" >Аренда мини-экскаватора 3,5 тонны</option>
+
+    <option value="ucoz-96" data-direction="rent" data-category="Аренда спецтехники" data-subcategory="Аренда мини-экскаваторов" data-unit="час" >Аренда мини-экскаватора 5 тонн</option>
+
+    <option value="ucoz-95" data-direction="rent" data-category="Аренда спецтехники" data-subcategory="Аренда мини-экскаваторов" data-unit="час" >Аренда мини-экскаватора 6 тонн</option>
+
+    <option value="ucoz-97" data-direction="rent" data-category="Аренда спецтехники" data-subcategory="Аренда мини-экскаваторов" data-unit="час" >Аренда мини-экскаватора 7 тонн</option>
+
+    <option value="ucoz-76" data-direction="rent" data-category="Аренда спецтехники" data-subcategory="Аренда мини-экскаваторов" data-unit="час" >Аренда мини-экскаватора для завинчивания свай</option>
+
+    <option value="ucoz-102" data-direction="rent" data-category="Аренда спецтехники" data-subcategory="Аренда мини-экскаваторов" data-unit="час" >Аренда мини-экскаватора на железной гусенице</option>
+
+    <option value="ucoz-93" data-direction="rent" data-category="Аренда спецтехники" data-subcategory="Аренда мини-экскаваторов" data-unit="час" >Аренда мини-экскаватора с гидромолотом</option>
+
+    <option value="ucoz-77" data-direction="rent" data-category="Аренда спецтехники" data-subcategory="Аренда мини-экскаваторов" data-unit="час" >Аренда мини-экскаватора с ямобуром</option>
+
+    <option value="ucoz-91" data-direction="rent" data-category="Аренда спецтехники" data-subcategory="Аренда техники для сельхоз работ" data-unit="час" >Аренда трактора МТЗ для вспашки плугом</option>
+
+    <option value="ucoz-106" data-direction="rent" data-category="Аренда спецтехники" data-subcategory="Аренда техники для сельхоз работ" data-unit="час" >Покос борщевика сосновского трактором</option>
+
+    <option value="repair-service" data-direction="repair" data-category="Ремонт" data-subcategory="Диагностика" data-unit="услуга" >Диагностика спецтехники</option>
+
+    <option value="transport-5t" data-direction="transport" data-category="Грузоперевозки" data-subcategory="До 5 т" data-unit="рейс" >Перевозка груза до 5 т</option>
+
+    <option value="work-unload" data-direction="work" data-category="Работы" data-subcategory="Погрузка и разгрузка" data-unit="услуга" >Разгрузка материалов</option>
+
+   </select></label>
+
+   <div class="fields volume-fields">
+    <label data-for="rent">Количество машин<input type="number" name="machines" value="1" min="1" step="1" required></label>
+    <label><span data-quantity-label>Количество</span><input name="quantity" required type="number" min="0.001" max="1000000" step="0.001" value="1"></label>
+    <label>Единица <select name="unit" data-unit-select><option >смена</option><option >час</option><option >шт.</option><option >рейс</option><option >услуга</option></select></label>
+   </div>
+   <div data-service-link hidden>
+    <button type="button" class="text-button" data-copy-link><span class="tile"><svg class="icon" width="22" height="22" aria-hidden="true" focusable="false"><use href="static/icons.svg#link"/></svg></span>Скопировать ссылку на услугу</button>
+    <small role="status">В ссылке сохранятся услуга и объём заказа, без контактов.</small>
+    <input type="text" readonly aria-label="Ссылка на услугу" hidden>
+   </div>
+
+
+
+  </fieldset>
+
+  <fieldset class="panel">
+   <legend class="section-name"><span class="tile"><svg class="icon" width="22" height="22" aria-hidden="true" focusable="false"><use href="static/icons.svg#map-pin"/></svg></span>Объект и сроки</legend>
+
+   <div class="fields">
+    <div data-for="rent repair work landscape goods">
+<label><span>Адрес объекта или доставки</span><input type="text" name="address" value="" autocomplete="street-address"></label>
+</div>
+    <div data-for="rent repair work landscape goods">
+<label><span>Координаты (широта, долгота)</span><input type="text" name="coordinates" value="" autocomplete="off"></label>
+</div>
+    <div data-for="goods"><label>Получение <select name="shipping"><option value="pickup">Самовывоз</option><option value="delivery" >Доставка</option></select></label></div>
+    <div data-for="goods">
+<label><span>Артикул</span><input type="text" name="sku" value="" autocomplete="off"></label>
+</div>
+    <div data-for="transport">
+<label><span>Адрес загрузки</span><input type="text" name="load_address" value="" autocomplete="off"></label>
+</div>
+    <div data-for="transport">
+<label><span>Адрес выгрузки</span><input type="text" name="unload_address" value="" autocomplete="off"></label>
+</div>
+    <div data-for="transport">
+<label><span>Груз</span><input type="text" name="cargo" value="" autocomplete="off"></label>
+</div>
+    <div data-for="transport">
+<label><span>Масса груза</span><input type="text" name="weight" value="" autocomplete="off"></label>
+</div>
+    <div data-for="transport">
+<label><span>Габариты груза</span><input type="text" name="dimensions" value="" autocomplete="off"></label>
+</div>
+    <div data-for="repair">
+<label><span>Марка и модель техники</span><input type="text" name="model" value="" autocomplete="off"></label>
+</div>
+    <div data-for="repair">
+<label><span>Описание неисправности</span><input type="text" name="problem" value="" autocomplete="off"></label>
+</div>
+
+<label><span>Дата начала или подачи</span><input type="date" name="desired_date" value="" autocomplete="off"></label>
+
+
+<label><span>Время подачи (МСК)</span><input type="time" name="desired_time" value="" autocomplete="off"></label>
+
+
+<label><span>Дата окончания</span><input type="date" name="end_date" value="" autocomplete="off"></label>
+
+
+<label><span>Время окончания (МСК)</span><input type="time" name="end_time" value="" autocomplete="off"></label>
+
+   </div>
+   <label data-for="transport">Промежуточные точки, по одной в строке<textarea name="stops" rows="2" maxlength="3500"></textarea></label>
+   <details data-for="rent work landscape" class="request-extra" >
+    <summary>Навеска и дополнительные опции</summary>
+    <div class="answer-options">
+     <label><input name="options" type="checkbox" value="Щётка" >Щётка</label>
+
+     <label><input name="options" type="checkbox" value="Вилы" >Вилы</label>
+
+     <label><input name="options" type="checkbox" value="Гидромолот" >Гидромолот</label>
+
+     <label><input name="options" type="checkbox" value="Гидробур" >Гидробур</label>
+    </div>
+
+<label><span>Другое оборудование</span><input type="text" name="equipment" value="" autocomplete="off"></label>
+
+    <small>Диспетчер проверит совместимость с техникой.</small>
+   </details>
+   <label>Комментарий <textarea rows="3" name="comment" maxlength="2500"></textarea></label>
+   <div class="attachments" data-attachments>
+    <label for="attachments">Приложить фото, ТЗ или смету</label>
+    <div class="dropzone">
+     <input id="attachments" type="file" name="files" accept=".pdf,.jpg,.jpeg,.png" multiple aria-describedby="file-rules">
+     <div class="drop-copy" hidden>
+      <svg class="icon" width="22" height="22" aria-hidden="true" focusable="false"><use href="static/icons.svg#cloud-upload"/></svg>
+      <div><strong>Перетащите файлы сюда</strong><small id="file-rules">До 5 файлов PDF, JPEG или PNG, до 4 МБ каждый.</small></div>
+      <button type="button" class="secondary" data-browse>Выбрать файлы</button>
+     </div>
+    </div>
+    <p class="upload-status" role="status"></p>
+    <ul class="file-list" aria-label="Выбранные файлы"></ul>
+    <template><li><svg class="icon" width="22" height="22" aria-hidden="true" focusable="false"><use href="static/icons.svg#file-text"/></svg><span></span><small></small><button type="button" class="bare"><svg class="icon" width="22" height="22" aria-hidden="true" focusable="false"><use href="static/icons.svg#x"/></svg></button></li></template>
+   </div>
+  </fieldset>
+
+ </div>
+
+ <fieldset class="panel contacts">
+  <legend class="section-name"><span class="tile"><svg class="icon" width="22" height="22" aria-hidden="true" focusable="false"><use href="static/icons.svg#user-round"/></svg></span>Контакты заказчика</legend>
+
+  <label>Тип заказчика <select name="party" data-party><option value="person">Физическое лицо</option><option value="company" >Организация</option><option value="ip" >ИП</option></select></label>
+  <div data-company class="stack">
+   <div class="inline">
+<label><span>ИНН</span><input type="text" name="inn" value="" autocomplete="off"></label>
+</div>
+   <p class="muted" data-lookup-result role="status"></p>
+
+<label><span>Название организации или ФИО ИП</span><input type="text" name="organization" value="" autocomplete="off"></label>
+
+
+<label><span>КПП</span><input type="text" name="kpp" value="" autocomplete="off"></label>
+
+
+<label><span>Юридический адрес</span><input type="text" name="legal_address" value="" autocomplete="off"></label>
+
+
+<label><span>Должность ответственного менеджера</span><input type="text" name="position" value="" autocomplete="off"></label>
+
+  </div>
+
+<label><span>Контакт по заявке <b class="required">*</b></span><input type="text" name="name" value="" autocomplete="name" required></label>
+
+
+
+<label><span>Телефон <b class="required">*</b></span><input type="tel" name="phone" value="" autocomplete="tel" required></label>
+
+
+
+<label><span>Email для копии заявки <b class="required">*</b></span><input type="email" name="email" value="" autocomplete="email" required></label>
+
+  <details class="request-extra" >
+   <summary>Контакт на объекте и подписант</summary>
+   <div class="stack">
+
+<label><span>Имя и телефон на объекте</span><input type="text" name="object_contact" value="" autocomplete="off"></label>
+
+
+<label><span>Кто подписывает первичные документы</span><input type="text" name="signer" value="" autocomplete="off"></label>
+
+
+<label><span>Должность подписанта</span><input type="text" name="signer_position" value="" autocomplete="off"></label>
+
+
+<label><span>Телефон подписанта</span><input type="tel" name="signer_phone" value="" autocomplete="off"></label>
+
+
+<label><span>Email подписанта</span><input type="email" name="signer_email" value="" autocomplete="off"></label>
+
+   </div>
+  </details>
+
+
+  <fieldset class="answer-group"><legend>Как вам ответить?</legend>
+   <div class="answer-options channels">
+
+     <label>
+      <svg class="icon" width="22" height="22" aria-hidden="true" focusable="false"><use href="static/icons.svg#phone"/></svg>
+      Звонок
+      <input type="checkbox" name="channels" value="phone" checked>
+     </label>
+
+     <label>
+
+       <img width="21" height="21" alt="" src="static/brand/whatsapp.svg">
+
+      WhatsApp
+      <input type="checkbox" name="channels" value="whatsapp" >
+     </label>
+
+     <label>
+
+       <img width="21" height="21" alt="" src="static/brand/telegram.svg">
+
+      Telegram
+      <input type="checkbox" name="channels" value="telegram" >
+     </label>
+
+     <label>
+
+       <img width="21" height="21" alt="" src="static/brand/max.svg">
+
+      MAX
+      <input type="checkbox" name="channels" value="max" >
+     </label>
+
+     <label>
+      <svg class="icon" width="22" height="22" aria-hidden="true" focusable="false"><use href="static/icons.svg#mail"/></svg>
+      Email
+      <input type="checkbox" name="channels" value="email" >
+     </label>
+
+   </div>
+   <small>Можно выбрать несколько способов.</small>
+  </fieldset>
+  <label class="check"><input type="checkbox" name="consent" value="yes" required ><span>Согласен на <a href="dispatcher-privacy.html">обработку контактных данных</a> для ответа.</span></label>
+  <p data-status role="alert" hidden class="notice error"></p>
+  <button class="primary" type="submit" disabled>Сформировать заявку</button>
+  <small>Сначала откроется черновик. Вы сможете исправить данные или сохранить PDF.</small>
+
+ </fieldset>
+</form>
+
+
+</main>
+<footer class="site-footer"><div class="wrap"><a href="https://stt-servis.ru/" target="_blank" rel="noopener">Сайт СТТ-Сервис <svg class="icon" width="22" height="22" aria-hidden="true" focusable="false"><use href="static/icons.svg#arrow-up-right"/></svg></a><a href="dispatcher-privacy.html"><svg class="icon" width="22" height="22" aria-hidden="true" focusable="false"><use href="static/icons.svg#database"/></svg> Обработка данных</a></div></footer>
+</body>
+</html>
