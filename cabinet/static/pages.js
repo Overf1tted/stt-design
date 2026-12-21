@@ -132,7 +132,7 @@
   if (page === "example" && params.has("demo")) {
     if (!selected) { location.replace("orders.html"); return; }
     $("h1").textContent = selected.title;
-    $(".intro p").textContent = [selected.id,selected.date,selected.volume].join(" · ");
+    $(".intro p").textContent = [selected.id,selected.date,orderVolume(selected.fields)].join(" · ");
     writeRows($(".facts"),selected.rows);
     $(".timeline").textContent = "Создана тестовая заявка в этой вкладке.";
     $(".work-layout .button.secondary").href = "request.html?demo=" + encodeURIComponent(selected.id);
