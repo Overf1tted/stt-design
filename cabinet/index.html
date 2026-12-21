@@ -1,0 +1,101 @@
+
+
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<link rel="icon" type="image/webp" href="static/brand/brand.webp">
+<title>Профиль · СТТ-Сервис</title>
+<link rel="stylesheet" href="static/fonts/fonts.css">
+
+<link rel="stylesheet" href="static/cabinet.css">
+<script defer src="static/pages.js"></script>
+<script defer src="static/cabinet.js"></script>
+</head>
+<body class="cabinet" data-demo="index">
+<a class="skip" href="#main">К содержанию</a>
+<header class="masthead">
+ <div class="wrap bar">
+  <a class="brand" href="index.html" aria-label="СТТ-Сервис, главная кабинета">
+    <span class="mark"><img width="60" height="60" src="static/brand/brand.webp" alt="">
+    <video muted playsinline preload="none" width="60" height="60" aria-hidden="true" data-src="static/brand/tractor.mp4"></video></span>
+    <span class="word">СТТ-Сервис<small>Аренда спецтехники</small></span>
+  </a>
+  <a class="hotline" href="tel:+79637508470"><svg class="icon" width="22" height="22" aria-hidden="true" focusable="false"><use href="static/icons.svg#phone"/></svg>+7 (963) 750-84-70</a>
+  <div class="socials">
+   
+    <a href="https://t.me/STT_SERVIS" aria-label="Telegram" target="_blank" rel="noopener noreferrer"><img width="28" height="28" src="static/brand/s0.svg" alt=""></a>
+   
+    <a href="https://wa.me/79637508470" aria-label="WhatsApp" target="_blank" rel="noopener noreferrer"><img width="28" height="28" src="static/brand/s1.svg" alt=""></a>
+   
+    <a href="https://vk.com/stt_service79637508470" aria-label="ВКонтакте" target="_blank" rel="noopener noreferrer"><img width="28" height="28" src="static/brand/s2.svg" alt=""></a>
+   
+    <a href="https://ok.ru/agroservis" aria-label="Одноклассники" target="_blank" rel="noopener noreferrer"><img width="28" height="28" src="static/brand/s3.svg" alt=""></a>
+   
+  </div>
+  <button class="menu bare" type="button" aria-label="Меню кабинета" aria-controls="cabinet-menu" aria-expanded="false"><svg class="icon" width="22" height="22" aria-hidden="true" focusable="false"><use href="static/icons.svg#menu"/></svg><svg class="icon" width="22" height="22" aria-hidden="true" focusable="false"><use href="static/icons.svg#x"/></svg></button>
+  <nav id="cabinet-menu" aria-label="Основная навигация">
+    
+     <a href="orders.html">Мои заявки</a>
+     <a href="request.html">Новая заявка</a>
+     
+     <a href="index.html" aria-current="page">Профиль</a>
+    
+    <a href="mailto:7416877@mail.ru" class="email"><svg class="icon" width="22" height="22" aria-hidden="true" focusable="false"><use href="static/icons.svg#mail"/></svg>7416877@mail.ru</a>
+    
+    
+    
+  </nav>
+ </div>
+</header>
+<div class="wrap demo">Демо · Данные остаются в этой вкладке. Используйте вымышленные контакты.</div>
+<main id="main" class="wrap profile-view">
+  <div class="ribbons" aria-hidden="true"><i></i><i></i><i></i></div>
+  
+  
+
+<section class="intro">
+ <h1 class="striped">Профиль</h1>
+ <p>client@example.test</p>
+</section>
+<div class="account panel">
+ <aside>
+  <div class="identity">
+    <span class="avatar"><svg class="icon" width="22" height="22" aria-hidden="true" focusable="false"><use href="static/icons.svg#user-round"/></svg></span>
+    <strong>Тестовый заказчик</strong>
+    <span>client@example.test</span>
+  </div>
+  <nav aria-label="Разделы профиля">
+   <a href="index.html" aria-current="page"><svg class="icon" width="22" height="22" aria-hidden="true" focusable="false"><use href="static/icons.svg#user-round"/></svg>Профиль</a>
+   <a href="orders.html"><svg class="icon" width="22" height="22" aria-hidden="true" focusable="false"><use href="static/icons.svg#clipboard-list"/></svg>Мои заявки</a>
+   
+   <a href="objects.html"><svg class="icon" width="22" height="22" aria-hidden="true" focusable="false"><use href="static/icons.svg#map-pin"/></svg>Объекты</a>
+   
+  </nav>
+ </aside>
+ 
+ <form autocomplete="off" method="post" class="profile-content stack">
+  
+  <div class="fields"><label>Имя<input name="name" value="Тестовый заказчик" required maxlength="120" autocomplete="name"></label><label>Телефон<input type="tel" name="phone" autocomplete="tel" value=""></label></div>
+  <label>Тип заказчика <select name="party" data-party><option value="person">Физическое лицо</option><option value="company" >Организация</option><option value="ip" >ИП</option></select></label>
+  <div class="stack" data-company>
+   <div class="inline"><label>ИНН<input name="inn" inputmode="numeric" maxlength="12" value=""></label></div>
+   <p class="muted" data-lookup-result role="status"></p>
+   <div class="fields"><label>Организация или ИП<input name="organization" value=""></label><label>КПП<input name="kpp" value=""></label></div>
+   <label>Юридический адрес<input name="legal_address" value=""></label>
+  </div>
+  <div class="fields"><label>Типовой адрес объекта<input name="address" value=""></label><label>Координаты<input name="coordinates" value=""></label></div>
+  <button>Сохранить профиль</button>
+ </form>
+ 
+</div>
+
+</main>
+<footer class="site-footer"><div class="wrap"><a href="https://stt-servis.ru/" target="_blank" rel="noopener">Сайт СТТ-Сервис <svg class="icon" width="22" height="22" aria-hidden="true" focusable="false"><use href="static/icons.svg#arrow-up-right"/></svg></a><a href="privacy.html"><svg class="icon" width="22" height="22" aria-hidden="true" focusable="false"><use href="static/icons.svg#database"/></svg> Обработка данных</a></div></footer>
+</body>
+</html>
