@@ -198,3 +198,59 @@
 @media (max-width: 374px) {
   .showcase h2 { font-size: 21px; }
 }
+
+/* Keep the Yandex controls and attribution clear of our outbound link. */
+.map .compact-label { display: none; }
+@media (max-width: 960px), (pointer: coarse) {
+  .park .address, .park .address > div { transform: none; }
+  .park .map {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    height: auto;
+    transform: none;
+    background: var(--paper);
+  }
+  .map-view {
+    position: relative;
+    flex: 1;
+    min-height: clamp(240px, 69vw, 300px);
+    min-height: clamp(220px, min(69vw, 100svh - 132px), 300px);
+    background: #f4f1eb;
+  }
+  .park .map-view iframe, .map-view a, .map-view img {
+    display: block;
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    transform: none;
+  }
+  .map > a {
+    position: static;
+    justify-content: center;
+    min-height: 50px;
+    border-top: 1px solid var(--line);
+    border-radius: 0;
+    box-shadow: none;
+    font-size: 14px;
+  }
+  .map > a svg { width: 20px; height: 20px; }
+  .map .wide-label { display: none; }
+  .map .compact-label { display: inline; }
+  .map-view a span {
+    position: absolute;
+    left: 50%;
+    bottom: calc(50% + 32px);
+    transform: translateX(-50%);
+    padding: 7px 12px;
+    border-radius: 12px;
+    background: var(--paper);
+    box-shadow: 0 2px 9px #53370e30;
+    white-space: nowrap;
+    font-size: 13px;
+    font-weight: 700;
+  }
+  .map-view a:not(.ready) span, .map-view a.unavailable img { display: none; }
+  .map-view.no-preview { display: none; }
+}
