@@ -10,15 +10,15 @@
     probe.sandbox = 'allow-scripts';
     probe.tabIndex = -1;
     probe.setAttribute('aria-hidden', 'true');
-    probe.style.cssText = 'position:fixed;inset:0;width:300px;height:2px;border:0;visibility:hidden;pointer-events:none';
-    probe.srcdoc = '<script>function report(){if(innerWidth)parent.postMessage(innerWidth,"*")}onresize=report;report();setTimeout(report,150)<\/script>';
+    probe.style.cssText = 'position:fixed;inset:0;width:288px;height:24px;border:0;visibility:hidden;pointer-events:none';
+    probe.srcdoc = '<script>function report(){if(innerWidth)parent.postMessage(innerWidth,"*")}setTimeout(report,180);setTimeout(report,650)<\/script>';
     function finish() {
       clearTimeout(timer);
       window.removeEventListener('message', measure);
       probe.remove();
     }
     function measure(event) {
-      if (event.source !== probe.contentWindow || !Number.isFinite(event.data)) return;
+      if (event.source !== probe.contentWindow || !Number.isFinite(event.data) || event.data <= 0) return;
       const mismatch = Math.abs(probe.clientWidth - event.data) > 1;
       finish();
       if (mismatch) usePreview();
