@@ -7,6 +7,18 @@
   const prefix = "stt-cabinet-demo-v1";
   const state = {profile:{}, objects:[], orders:[]};
   try { Object.assign(state, JSON.parse(sessionStorage.getItem(prefix))); } catch {}
+  function orderVolume({quantity, unit, machines}) {
+    const forms = {
+      смена: {few:"смены", many:"смен"},
+      час: {few:"часа", many:"часов"},
+      рейс: {few:"рейса", many:"рейсов"},
+      услуга: {few:"услуги", many:"услуг"}
+    }[unit];
+    const number = Number(quantity.replace(",", "."));
+    const plural = Number.isInteger(number) ? new Intl.PluralRules("ru").select(number) : "few";
+    const prefix = Number(machines) > 1 ? machines + " маш. × " : "";
+    return prefix + quantity.replace(".", ",") + " " + (forms?.[plural] || unit);
+  }
   function commit() {
     try {
       sessionStorage.setItem(prefix, JSON.stringify(state));
@@ -90,7 +102,7 @@
       row.dataset.address = [item.fields.address,item.fields.load_address,item.fields.unload_address].join(" ");
       $(".item-title strong",row).textContent = item.title;
       $(".item-title small",row).textContent = item.id + " · " + item.date;
-      $(".metric",row).lastChild.textContent = item.volume;
+      $(".metric",row).lastChild.textContent = orderVolume(item.fields);
       $(".tile use",row).setAttribute("href","static/icons.svg#" + item.icon);
       $(".more summary",row).ariaLabel = "Действия по заявке " + item.id;
       for (const a of row.querySelectorAll("a")) {
@@ -190,8 +202,7 @@
     $("[data-send]",dialog).onclick = () => {
       const id = "ДЕМО-" + String(state.orders.length+1).padStart(4,"0");
       const icon = ({goods:"package",repair:"wrench",landscape:"trees",work:"shovel",transport:"truck"})[form.elements.offer.selectedOptions[0].dataset.direction] || "digger";
-      const volume = (Number(fields.machines)>1 ? fields.machines+" маш. × " : "") + fields.quantity + " " + ({смена:"см.",час:"ч",рейс:"рейс.",услуга:"усл."}[fields.unit] || fields.unit);
-      state.orders.push({title,fields,volume,id,icon,rows,date:new Date().toLocaleDateString("ru-RU")});
+      state.orders.push({title,fields,id,icon,rows,date:new Date().toLocaleDateString("ru-RU")});
       if (commit()) location.assign("example.html?demo="+encodeURIComponent(id));
       else {state.orders.pop(); dialog.close();}
     };
