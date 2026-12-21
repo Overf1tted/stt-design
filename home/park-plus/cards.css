@@ -1,25 +1,130 @@
-/* Only the fourth version uses the expanded catalog. */
-.park .unit .unit-text {
-  padding: 1.1em;
-  gap: .74em;
-  grid-template-columns: minmax(0,1fr);
+/* Centered catalog galleries, exclusive to the fourth preview. */
+.showcase {
+  position: relative;
+  isolation: isolate;
+  padding-top: clamp(24px,2.6vw,50px);
+}
+.showcase .rail-top {
+  width: min(91%,1690px);
+  margin-bottom: clamp(20px,1.9vw,38px);
+}
+.showcase h2 { display: flex; align-items: center; gap: .25em; flex-wrap: wrap; }
+.showcase h2::before { width: 1em; margin: 0 .23em 0 0; }
+.showcase::before {
+  content: '';
+  position: absolute;
+  right: 0;
+  top: 3%;
+  width: 16%;
+  height: 85%;
+  z-index: -1;
+  transform: skew(-42deg);
+  border-radius: 60px;
+  background: linear-gradient(#ff9f2550,transparent);
+}
+#transport::before { right: auto; left: 2%; top: 26%; }
+.showcase::after {
+  content: '';
+  position: absolute;
+  z-index: -2;
+  top: 4px;
+  right: 21%;
+  width: 24vw;
+  height: 12vw;
+  opacity: .13;
+  background: url(../assets/mini.webp) top center/contain no-repeat;
+  filter: grayscale(1);
+}
+#transport::after,#landscaping::after { mask: radial-gradient(ellipse,black,transparent 70%); top: -3%; }
+#transport::after { background-image: url(../assets/c6.webp); }
+#landscaping::after { background-image: url(mowing.webp); }
+
+/* A shared grid cell gives every slide the height of the longest label. */
+.deck {
+  --radius: 2;
+  --panel: 20.8%;
+  --edge: 3.2%;
+  --turn: clamp(44px,3.3vw,56px);
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--panel);
+  justify-content: center;
+  width: min(100%,1840px);
+  margin: auto;
+  touch-action: pan-y pinch-zoom;
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: grab;
+  isolation: isolate;
+}
+.deck .unit {
+  position: relative;
+  grid-area: 1/1;
+  min-width: 0;
   container-type: inline-size;
 }
-.park .unit h3 {
-  text-wrap: balance;
-  max-width: 14em;
+.deck:not(.ready) .unit:not(:first-of-type) { visibility: hidden; }
+.deck .unit > a {
+  --frame: 4.4cqw;
+  padding: var(--frame);
+  background: linear-gradient(155deg,#fff 5%,#fff9f1 58%,#fff3e3);
+  color: #27211e;
+  border: 1px solid #fff;
+  border-radius: 7.5cqw;
+  font-size: clamp(14px,5.15cqw,18px);
+  box-shadow: 0 7px 22px -8px #6e431f40,0 2px 5px #63300d09;
 }
-.park .unit-action {
+.deck .unit[data-order="0"] > a {
+  box-shadow: 0 12px 30px -8px #6f391d44,0 3px 10px #71360b0e;
+}
+.park .deck.arrived .unit > a { animation: none; }
+.deck .unit .image {
+  z-index: auto;
+  position: relative;
+  flex: none;
+  height: auto;
+  aspect-ratio: 1.52;
+  border-radius: 5cqw;
+  box-shadow: 0 4px 12px #492a0a12;
+}
+.deck .image::after { display: none; }
+.park .deck .unit .unit-text {
+  grid-template-columns: minmax(0,1fr);
+  grid-template-rows: auto 1fr auto;
+  align-content: stretch;
+  align-items: start;
+  padding: 5.3cqw 3.4cqw 3cqw;
+  gap: 3.1cqw;
+  text-align: left;
+}
+.park .deck .unit h3 {
+  margin: 0;
+  max-width: none;
+  font-size: 1.25em;
+  font-weight: 785;
+  letter-spacing: -.04em;
+  line-height: 1.13;
+  text-wrap: balance;
+}
+.deck .unit p {
+  font-size: .96em;
+  line-height: 1.42;
+  color: #655b50;
+  text-wrap: pretty;
+  padding-bottom: 2cqw;
+}
+.park .deck .unit-action {
   display: grid;
   grid-template-columns: 1fr auto auto;
   width: 100%;
   padding: 3px 3px 3px .85em;
   gap: .55em;
-  min-height: 2.95em;
+  min-height: max(42px,3em);
   white-space: nowrap;
-  font-size: max(12px,.89em);
-  border-radius: .84em;
+  font-size: .95em;
+  border-radius: .87em;
   text-align: center;
+  box-shadow: inset 0 1px 0 #fff4,0 5px 12px -5px #ea6e0057;
 }
 .park .unit .vehicle-icon {
   align-self: stretch;
@@ -27,32 +132,69 @@
   box-shadow: inset 0 1px 0 #fff2;
   width: 2.65em;
   height: auto;
-  border-radius: .62em;
+  border-radius: .65em;
   backdrop-filter: none;
 }
-.park .unit .vehicle-icon .ico {
-  width: 1.58em;
-  height: 1.58em;
-  stroke-width: 1.85;
-  transform: none;
+.park .unit .vehicle-icon .ico { width: 1.58em; height: 1.58em; stroke-width: 1.85; transform: none; }
+.park .deck [data-zoom] {
+  top: calc(4.4cqw + 8px);
+  right: calc(4.4cqw + 8px);
+  width: clamp(32px,11cqw,40px);
+  background: #1f20296e;
+  font-size: clamp(14px,5.4cqw,18px);
 }
-.park #landscaping:after {
-  background-image: url(mowing.webp);
-  mask: radial-gradient(ellipse,black,transparent 70%);
-  top: -3%;
+.deck .turn {
+  position: absolute;
+  z-index: 5;
+  display: grid;
+  place-items: center;
+  top: 40%;
+  width: var(--turn);
+  height: var(--turn);
+  margin: calc(var(--turn) / -2);
+  color: #ec7c00;
+  background: #fffdf8;
+  border: 1px solid #fff;
+  border-radius: 50%;
+  box-shadow: 0 4px 16px #57360e28;
+  font-size: 1.25rem;
 }
-@container (max-width: 182px) {
-  .park .unit-action { padding-left: .5em; gap: .35em; }
-  .park .unit .vehicle-icon { width: 2.45em; }
+.turn[data-move="-1"] { left: var(--edge); }
+.turn[data-move="1"] { right: var(--edge); }
+.turn .ico { stroke-width: 2.4; }
+.deck.dragging,.deck.dragging a { cursor: grabbing; }
+.deck .unit[aria-hidden="true"] > * { pointer-events: none; }
+.deck .unit[aria-hidden="true"] { cursor: pointer; }
+.showcase .dots { margin: 7px auto -12px; color: #7a6c60; }
+.showcase .dots button { width: 25px; height: 38px; }
+.showcase .dots button::before { width: 9px; }
+@container (max-width: 250px) {
+  .park .deck .unit-action { padding-left: .52em; gap: .35em; font-size: 13px; }
+  .park .deck .unit .vehicle-icon { width: 2.45em; }
 }
-@container (max-width: 161px) {
-  .park .unit-action { grid-template-columns: 1fr auto; }
-  .park .unit-action > .ico { display: none; }
+@media (hover:hover) and (pointer:fine) {
+  .deck .turn:hover { background: var(--accent); color: white; border-color: var(--accent); }
+  .park .deck .unit > a:hover { box-shadow: 0 0 0 1px #ffad54,0 10px 24px -5px #ad601737; }
+  .deck .unit [data-zoom]:hover { background: #de7100; }
+}
+@media (max-width: 1179px) {
+  .deck { --radius: 1; --panel: min(30.8%,352px); --edge: 3.8%; }
 }
 @media (max-width: 740px) {
-  .park .unit-action { min-height: 42px; font-size: .93em; }
-  .park .rail .ctrl { flex: none; }
+  .showcase { padding-top: 29px; }
+  .showcase::after { display: none; }
+  .showcase .rail-top { width: var(--wide); margin-bottom: 18px; }
+  .showcase h2 { display: block; }
+  .showcase h2::before { margin: 0 0 .3em; }
+  .deck {
+    --radius: 0;
+    --panel: min(74%,356px);
+    --edge: max(6.7%,calc(50% - 207px),23px);
+    --turn: clamp(44px,12vw,50px);
+  }
+  .park .deck .unit[aria-hidden="true"] [data-zoom] { opacity: 0; }
+  .showcase .dots button { width: 28px; height: 42px; }
 }
 @media (max-width: 374px) {
-  .park #landscaping h2 { font-size: clamp(18px,5.7vw,21px); }
+  .showcase h2 { font-size: 21px; }
 }
